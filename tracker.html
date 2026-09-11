@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker · Faculty monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ---- tokens ----------------------------------------------------------
+   Two accents at matched chroma and lightness, hue varied: clay carries
+   urgency, olive carries readiness. Nothing else is coloured. */
+:root {
+  --page: oklch(0.985 0.004 85);
+  --panel: oklch(0.995 0.003 85);
+  --panel-tint: oklch(0.965 0.005 85);
+  --row-selected: oklch(0.955 0.005 85);
+  --ink: oklch(0.28 0.010 265);
+  --ink-strong: oklch(0.24 0.010 265);
+  --ink-body: oklch(0.30 0.010 265);
+  --secondary: oklch(0.44 0.008 85);
+  --dim: oklch(0.52 0.008 85);
+  --line: oklch(0.86 0.006 85);
+  --line-heavy: oklch(0.84 0.006 85);
+  --line-light: oklch(0.91 0.006 85);
+  --track: oklch(0.90 0.006 85);
+  --sel-bg: oklch(0.91 0.006 85);
+  --box-empty: oklch(0.74 0.006 85);
+  --clay: oklch(0.52 0.15 45);
+  --clay-link: oklch(0.55 0.14 45);
+  --clay-dim: oklch(0.58 0.12 45);
+  --olive: oklch(0.48 0.11 130);
+  --sans: "Instrument Sans", -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink-strong); font-family: var(--sans); font-size: 14px; }
+::selection { background: oklch(0.55 0.14 45 / 0.18); }
+h1, h2, p { margin: 0; }
+a { color: var(--clay-link); text-decoration: none; }
+a:hover { color: oklch(0.45 0.13 45); text-decoration: underline; text-underline-offset: 3px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 64px; }
+.mono { font-family: var(--mono); }
+.dim { color: var(--dim); }
+.clay { color: var(--clay); }
+.ink { color: var(--ink); }
+.olive { color: var(--olive); }
+
+.eyebrow { font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.eyebrow.accent { color: oklch(0.53 0.14 45); }
+h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.note-text { font-size: 12px; color: var(--dim); }
+.empty { font-size: 13px; color: var(--dim); padding: 18px 0; }
+
+/* ---- buttons --------------------------------------------------------- */
+button { font: inherit; cursor: pointer; }
+.btn { font-size: 12px; padding: 5px 12px; border: 1px solid oklch(0.80 0.006 85); border-radius: 6px;
+       background: transparent; color: var(--ink); }
+.btn:hover { background: oklch(0.94 0.006 85); text-decoration: none; color: var(--ink); }
+.plain { font-size: 12px; padding: 0; border: 0; background: transparent; color: var(--dim); }
+.plain:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.accent-link { font-size: 12px; padding: 0; border: 0; background: transparent; color: var(--clay-link); }
+.accent-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- header ---------------------------------------------------------- */
+header { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap;
+         padding: 26px 0 18px; border-bottom: 1px solid var(--line); }
+.brand { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+nav { display: flex; gap: 4px; align-items: center; }
+nav a { font-size: 13px; padding: 5px 11px; border-radius: 6px; color: var(--dim); }
+nav a:hover { color: var(--ink); text-decoration: none; background: var(--panel-tint); }
+nav a.on { background: var(--sel-bg); color: var(--ink-strong); }
+.scan { margin-left: auto; display: flex; align-items: center; gap: 14px;
+        font-size: 12px; color: var(--dim); font-family: var(--mono); }
+
+/* ---- hero ------------------------------------------------------------ */
+.hero { padding: 34px 0; border-bottom: 1px solid var(--line); }
+.count-row { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.count { font-size: 76px; line-height: 0.85; font-weight: 600; letter-spacing: -0.04em;
+         color: var(--clay); font-family: var(--mono); }
+.count-side { min-width: 0; padding-top: 4px; }
+.hero-pos { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: var(--ink-strong); }
+.hero-pos:hover { color: oklch(0.45 0.13 45); }
+.hero-inst { font-size: 14px; color: var(--secondary); margin-top: 3px; }
+.hero-date { font-size: 13px; color: var(--dim); margin-top: 10px; font-family: var(--mono); }
+.blocker { margin-top: 26px; padding-top: 18px; border-top: 1px solid oklch(0.89 0.006 85);
+           font-size: 14px; line-height: 1.55; color: var(--ink-body); max-width: 46ch; }
+
+/* ---- portfolio readiness bars ---------------------------------------- */
+.docs { display: grid; gap: 13px; }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: baseline; }
+.doc-name { font-size: 14px; font-weight: 500; min-width: 0; }
+.doc-state { font-size: 12px; font-family: var(--mono); text-align: right; white-space: nowrap; }
+.bar { grid-column: 1 / -1; height: 3px; background: var(--track); border-radius: 2px; overflow: hidden; }
+.bar > i { display: block; height: 3px; border-radius: 2px; }
+.state-none { color: var(--dim); }
+.state-draft { color: var(--clay-dim); }
+.state-ready { color: var(--olive); }
+.fill-none { background: var(--track); }
+.fill-draft { background: var(--clay-dim); }
+.fill-ready { background: var(--olive); }
+
+/* ---- sections -------------------------------------------------------- */
+section { padding: 34px 0 0; }
+.section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+
+/* ---- deadline runway ------------------------------------------------- */
+.runway-head, .runway-row {
+  display: grid; grid-template-columns: 56px minmax(0, 1.8fr) minmax(0, 1.15fr) minmax(0, 1.7fr); gap: 20px;
+}
+.runway-head { padding: 14px 0 8px; border-bottom: 1px solid var(--line-heavy);
+               font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 85); }
+.runway-row { padding: 18px 0; border-bottom: 1px solid var(--line-light); align-items: start; }
+.runway-row:hover { background: var(--panel-tint); }
+.days { font-family: var(--mono); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+/* The whole position block is one link; hovering it lights the title only. */
+.row-link { display: block; text-decoration: none; }
+.row-link:hover { text-decoration: none; }
+.row-link:hover .row-title { color: oklch(0.45 0.13 45); text-decoration: underline; text-underline-offset: 3px; }
+.row-title { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink-strong); }
+.row-inst { display: block; font-size: 13px; color: var(--secondary); margin-top: 2px; }
+.row-inst .mono { font-size: 11px; color: var(--clay-link); margin-left: 4px; }
+.tag { font-size: 11px; font-family: var(--mono); }
+.row-links { display: flex; gap: 12px; align-items: baseline; margin-top: 7px; flex-wrap: wrap; }
+.row-links a { font-size: 12px; font-family: var(--mono); }
+.row-date { font-size: 13px; font-family: var(--mono); }
+.row-date-note { font-size: 12px; color: var(--dim); margin-top: 3px; line-height: 1.4; }
+.req-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; }
+.req-list .state-none { color: var(--dim); }
+.req-note { font-size: 11px; font-family: var(--mono); color: oklch(0.54 0.008 85); margin-top: 10px; }
+
+/* ---- forecast cards -------------------------------------------------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin-top: 14px; }
+/* Each card draws its own top rule, so an incomplete last row leaves no slab. */
+.card { display: block; padding: 18px 0; border-top: 1px solid var(--line); min-width: 0; color: inherit; text-decoration: none; }
+.card:hover { text-decoration: none; color: inherit; background: var(--panel-tint); }
+.card-window { font-size: 12px; font-family: var(--mono); margin-bottom: 9px; }
+.card-inst { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.card-dept { font-size: 13px; color: var(--secondary); margin-top: 2px; }
+.card-basis { font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
+
+/* ---- callout --------------------------------------------------------- */
+.callout { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-tint);
+           padding: 16px 18px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.callout p { font-size: 13px; color: oklch(0.32 0.010 265); line-height: 1.5; flex: 1; min-width: 240px; }
+
+/* ---- tracker --------------------------------------------------------- */
+.panes { padding: 30px 0 0; display: flex; gap: 36px; flex-wrap: wrap; align-items: flex-start; }
+.pane-list { flex: 1 1 380px; min-width: 0; }
+.group { margin-bottom: 26px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line-heavy); }
+.group-head .name { font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
+.group-head .count { font-size: 12px; color: var(--dim); font-family: var(--mono); }
+.group-head .hint { font-size: 12px; color: var(--dim); margin-left: auto; }
+.trow { display: grid; grid-template-columns: 3px minmax(0, 1.7fr) minmax(0, 0.9fr); gap: 14px;
+        padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line-light); align-items: start; }
+.trow:hover { background: var(--panel-tint); }
+.trow.on { background: var(--row-selected); }
+.trow[draggable] { cursor: grab; }
+.trow.dragging { opacity: 0.45; cursor: grabbing; }
+.group.over { background: var(--panel-tint); outline: 1px dashed var(--clay-dim); outline-offset: 4px; border-radius: 4px; }
+.group.over .empty { color: var(--clay); }
+.trow .accent { align-self: stretch; border-radius: 2px; background: transparent; }
+.trow.on .accent { background: var(--clay); }
+.trow .pos { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
+             color: var(--ink-strong); }
+.trow .pos:hover { color: oklch(0.45 0.13 45); }
+.inline-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.inline-controls .chips { gap: 4px; }
+.chip.sm { font-size: 11px; padding: 2px 8px; }
+.trow .inst { display: block; font-size: 13px; color: var(--secondary); margin-top: 2px; }
+.trow .docs-note { display: block; font-size: 11px; font-family: var(--mono); color: oklch(0.54 0.008 85); margin-top: 7px; }
+.trow .right { text-align: right; }
+.trow .due { display: block; font-size: 13px; font-family: var(--mono); }
+.trow .prio { display: block; font-size: 11px; margin-top: 5px; }
+
+.panel { flex: 1 1 330px; min-width: 0; position: sticky; top: 16px;
+         border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 22px; }
+.panel-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; margin-top: 12px; }
+.panel-inst { font-size: 13px; color: var(--secondary); margin-top: 3px; }
+.panel-link { font-size: 12px; font-family: var(--mono); margin-top: 9px; display: inline-block; }
+.panel-due { font-size: 12px; font-family: var(--mono); color: var(--dim);
+             margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line-light); }
+.panel-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-light); }
+.panel-block .label { font-size: 12px; font-weight: 600; color: var(--ink-body); margin-bottom: 10px; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; font-size: 12.5px; line-height: 1.45; }
+.facts dt { color: var(--dim); font-family: var(--mono); font-size: 11px; padding-top: 2px; }
+.facts dd { margin: 0; color: var(--ink-body); }
+.panel-doc { margin-bottom: 14px; }
+.panel-doc .head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.panel-doc .head .name { font-size: 13px; font-weight: 500; }
+.panel-doc .head .origin { margin-left: auto; font-size: 11px; color: oklch(0.56 0.008 85); font-family: var(--mono); }
+
+/* ---- brief ----------------------------------------------------------- */
+.brief-section { margin-top: 14px; }
+.brief-section .eyebrow { margin-bottom: 5px; }
+.brief-section p { font-size: 13px; line-height: 1.55; color: var(--ink-body); margin: 0 0 8px; }
+.brief-error { font-size: 12.5px; color: var(--clay); line-height: 1.45; }
+.upload { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; flex-wrap: wrap; }
+
+/* ---- fit badge and conditions ---------------------------------------- */
+.fit { display: inline-block; min-width: 34px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 500;
+       padding: 4px 6px; border-radius: 4px; margin-top: 6px; line-height: 1; }
+.fit.hot { background: var(--clay); color: oklch(0.99 0 0); }
+.fit.warm { background: var(--sel-bg); color: var(--ink-strong); }
+.fit.cold { background: var(--panel-tint); color: var(--dim); }
+.fit.stale { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.fit.hot.stale { color: var(--clay); }
+.right .fit { margin-top: 7px; }
+.conditions summary { display: flex; gap: 10px; align-items: baseline; cursor: pointer; list-style: none; }
+.conditions summary::-webkit-details-marker { display: none; }
+.conditions summary::before { content: "▸"; font-size: 10px; color: var(--dim); }
+.conditions[open] summary::before { content: "▾"; }
+.conditions form { margin-top: 12px; }
+.conditions textarea { width: 100%; font: inherit; font-size: 13px; line-height: 1.5; padding: 10px 12px;
+                       border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
+textarea.links { width: 100%; font: inherit; font-family: var(--mono); font-size: 12px; line-height: 1.6; padding: 10px 12px;
+                 border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
+.reading { font-size: 12.5px; line-height: 1.5; color: var(--ink-body); }
+
+/* ---- chips and segmented controls ------------------------------------ */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
+        background: transparent; color: var(--dim); }
+.chip:hover { background: oklch(0.94 0.006 85); }
+.chip.on { background: var(--sel-bg); border-color: oklch(0.80 0.006 85); color: var(--ink-strong); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+/* Dividers sit between segments only; the first must not double the container border. */
+.seg button { flex: 1; font-size: 11.5px; padding: 6px 4px; border: 0; border-left: 1px solid var(--line);
+              background: transparent; color: var(--dim); white-space: nowrap; }
+.seg button:first-of-type { border-left: 0; }
+.seg button:hover { background: oklch(0.94 0.006 85); }
+.seg button.on { background: var(--sel-bg); color: var(--ink-strong); font-weight: 500; }
+.seg.tight button { flex: none; padding: 6px 12px; }
+
+/* ---- materials ------------------------------------------------------- */
+.columns { padding: 30px 0 0; display: flex; gap: 44px; flex-wrap: wrap; align-items: flex-start; }
+.col-main { flex: 1 1 400px; min-width: 0; }
+.col-side { flex: 1 1 300px; min-width: 0; }
+.lede { font-size: 13px; color: oklch(0.46 0.008 85); margin: 4px 0 20px; line-height: 1.5; max-width: 52ch; }
+.mat-row { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 85);
+           display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; }
+.mat-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.mat-used { font-size: 12px; color: var(--dim); margin-top: 3px; font-family: var(--mono); }
+.pref-group { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 85); }
+.opt-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-body); }
+.opt-row + .opt-row { margin-top: 10px; }
+.opt-row select { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line);
+                  border-radius: 6px; background: var(--panel); color: var(--ink); }
+
+/* ---- static mirror --------------------------------------------------- */
+.stamp { color: var(--dim); }
+.more { margin-top: 10px; }
+.more summary { font-size: 12px; font-family: var(--mono); color: var(--clay-link); cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "▸ "; color: var(--dim); }
+.more[open] summary::before { content: "▾ "; }
+.more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.more .body { padding: 6px 0 4px; }
+.more .facts { margin-top: 14px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+/* ---- narrow viewports ------------------------------------------------ */
+@media (max-width: 860px) {
+  .runway-head { display: none; }
+  .runway-row { grid-template-columns: 56px minmax(0, 1fr); gap: 10px 16px; }
+  .runway-row > :nth-child(3), .runway-row > :nth-child(4) { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px 48px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-left { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hero-right { padding: 28px 0; }
+  .count { font-size: 60px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Faculty monitor</div>
+  
+    
+    <nav>
+      <a href="./" class="">Deadlines</a>
+      <a href="tracker.html" class="on">Tracker</a>
+    </nav>
+    <span class="note-text">read-only mirror</span>
+    <div class="scan">
+      <span>2 open · 10 need checking</span>
+      <span class="stamp">Updated 11 Sep 2026, 22:25 KST</span>
+    </div>
+  
+</header>
+
+
+<div style="height:30px"></div>
+
+<section>
+  <div class="section-head" style="margin-bottom:18px">
+    <h2>Application tracker</h2>
+    <span class="note-text">10 in the current cycle · 2 eligible</span>
+  </div>
+
+  
+    <div class="group">
+      <div class="group-head">
+        <span class="name">Materials in progress</span>
+        <span class="count">1</span>
+        <span class="hint">Documents outstanding</span>
+      </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.bu.edu/" target="_blank" rel="noreferrer">Physical AI Assistant Professor</a>
+            <span class="inst">BU · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-draft">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 80</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track Assistant Professor in Physical AI in Boston University&#x27;s Mechanical Engineering department, in Boston. The posting details on file are unverified: the Nov 15, 2026 full-consideration deadline, the required materials, and even the ME-only framing come from an earlier manual search, not the official ad. BU is running several overlapping robotics and AI searches at once, some jointly ME/ECE.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>BU ME anchors the Robotics &amp; Autonomous Systems program, with the BU Robotics Lab (motion capture arena, ground and air vehicles) and the new RASTIC center on Commonwealth Ave. Departmental strength sits in control, decision systems, perception and cyber-physical systems rather than dexterous manipulation hardware. A Physical AI hire most likely reflects intent to add embodied learning and real-robot manipulation to that base, alongside a parallel vision-for-robotics search shared with ECE.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Physical AI</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>Nov 15, 2026 (full consideration, low confidence) — &quot;Reported by an earlier manual search. Not verified against the official source.&quot;</dd><dt>Status</dt><dd>Unverified, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due ink">65 days</span>
+            <span class="prio dim">0 of 6 ready</span>
+            <span class="prio tag clay">priority</span>
+            
+<span class="fit hot" title="Fit 80/100">80</span>
+
+          </div>
+        </div>
+      
+    </div>
+  
+    <div class="group">
+      <div class="group-head">
+        <span class="name">Ready to submit</span>
+        <span class="count">0</span>
+        <span class="hint">Nothing blocking</span>
+      </div>
+      
+        <p class="empty">Nothing here.</p>
+      
+    </div>
+  
+    <div class="group">
+      <div class="group-head">
+        <span class="name">Submitted</span>
+        <span class="count">0</span>
+        <span class="hint">Awaiting response</span>
+      </div>
+      
+        <p class="empty">Nothing here.</p>
+      
+    </div>
+  
+    <div class="group">
+      <div class="group-head">
+        <span class="name">Watching</span>
+        <span class="count">9</span>
+        <span class="hint">Not posted yet</span>
+      </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.bu.edu/" target="_blank" rel="noreferrer">Frontiers of Robotics Assistant Professor</a>
+            <span class="inst">BU · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 82</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track assistant professorship in robotics in Boston University&#x27;s Mechanical Engineering department, listed by the college as &quot;Assistant Professor, Frontiers of Robotics (ME).&quot; The posting text on file is unverified and materials are not recorded; the Nov 20, 2026 deadline is low-confidence and should be checked. Unusual: BU is running a separate &quot;Assistant Professor, Physical AI (ME)&quot; search at the same time, so one application can plausibly target both.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>BU groups robotics under a college-wide Robotics &amp; Autonomous Systems area spanning ME, SE and ECE, with ME robotics faculty working in vision and geometric estimation, multi-agent and distributed control, and formal-methods-based autonomy (e.g. Roberto Tron, Alyssa Pierson). Learned dexterous manipulation and legged systems are thin there, so this search likely aims to add hardware-heavy robot learning rather than duplicate control theory.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Robotics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>Nov 20, 2026 (full consideration, low confidence) — &quot;Reported by an earlier manual search. Not verified against the official source.&quot;</dd><dt>Status</dt><dd>Unverified, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due ink">70 days</span>
+            <span class="prio dim">0 of 6 ready</span>
+            <span class="prio tag dim">watching</span>
+            
+<span class="fit hot" title="Fit 82/100">82</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.gatech.edu/" target="_blank" rel="noreferrer">Woodruff School faculty search</a>
+            <span class="inst">Georgia Tech · Woodruff School of Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 72</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Open-rank tenure-track search across all of the Woodruff School&#x27;s research areas, one of which is Automation, Robotics and Control (and a separate AI and Informatics area). Applications are reviewed on a rolling July-June cycle with a fall start. The posting on file is unverified and does not record required materials or a deadline.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>Woodruff ME is top-ranked and robotics-heavy, with Ye Zhao&#x27;s LIDAR group on legged locomotion and whole-body humanoid learning and Yue Chen on medical robotics, plus cross-appointments through IRIM with Interactive Computing faculty such as Danfei Xu and Sehoon Ha on manipulation and learned locomotion. A broad-areas ME search like this usually fills several slots, with robotics-learning candidates competing inside a much wider pool.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Mechanical engineering, multiple areas</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Status</dt><dd>Unverified, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            <span class="prio tag dim">watching</span>
+            
+<span class="fit warm" title="Fit 72/100">72</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.stanford.edu/" target="_blank" rel="noreferrer">Aero/Astro faculty search</a>
+            <span class="inst">Stanford · Aeronautics and Astronautics</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 45</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford Aero/Astro is running a tenure-track Assistant (or untenured Associate) Professor search, framed around an aerospace renaissance: autonomous flight, AI and autonomous decision-making for advanced robotics, zero-emission aviation, and space access. The status on file is unverified and required materials were never recorded, so confirm the department&#x27;s own posting page before drafting anything.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>The department maintains an Autonomous Systems and Controls group with strong ties to Stanford&#x27;s HAI, CS and the wider robotics community, and lists autonomous systems as one of its named strategic thrusts. Aerospace autonomy here means flight, space and vehicle decision-making rather than manipulation, so the search most likely reflects renewal of that autonomy core rather than a manipulation hire.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Aerospace autonomy</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Unverified, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit cold" title="Fit 45/100">45</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.berkeley.edu/" target="_blank" rel="noreferrer">ME robotics faculty search</a>
+            <span class="inst">UC Berkeley · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 72</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track assistant professor in robotics and controls in UC Berkeley Mechanical Engineering, Berkeley, California. The posting on file is unverified and reconstructed from last cycle, where the deadline was 9 November 2025; no current deadline or materials list is posted. Unusual point: Berkeley ME recruits under a broad &#x27;robotics, controls&#x27; banner rather than a learning-specific one.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>Berkeley ME&#x27;s controls and robotics group covers nonlinear and hybrid control of legged and aerial robots (Sreenath&#x27;s Hybrid Robotics lab), dexterous manipulation and grasping, mechatronics and human-machine systems. Learning-heavy manipulation sits largely in EECS/BAIR next door, so ME searches typically seek someone who bridges hardware and control with learning. This search most likely refreshes the controls field as senior faculty retire.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Robotics, controls</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>not posted; planning estimate, not a posted date</dd><dt>Status</dt><dd>Expected based on prior cycle, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 72/100">72</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.mit.edu/" target="_blank" rel="noreferrer">MechE faculty search</a>
+            <span class="inst">MIT · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 62</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Open-area tenure-track assistant professor search in MIT Mechanical Engineering, Cambridge MA, reviewed on a rolling July–June cycle with a fall start. The unusual part is that nothing here is verified: the deadline, status and required materials are all planning estimates from a prior cycle (final close 2026-01-15), and the only link on file is mit.edu.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>MechE&#x27;s Controls, Instrumentation and Robotics group is the relevant home; Sangbae Kim&#x27;s Biomimetic Robotics Lab works on legged machines and loco-manipulation, with learning-heavy manipulation concentrated next door in EECS/CSAIL. The department&#x27;s manipulation bench thinned after Alberto Rodriguez left for the AI Institute, so a learned-manipulation hire is plausible. The posting itself names no area.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Mechanical engineering</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>not posted; planning estimate, not a posted date</dd><dt>Status</dt><dd>Expected based on prior cycle, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 62/100">62</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.stanford.edu/" target="_blank" rel="noreferrer">ME faculty search</a>
+            <span class="inst">Stanford · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 72</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford Mechanical Engineering&#x27;s open-area tenure-track assistant professor search, covering all of mechanical engineering rather than a named specialty. Timing is unverified: the deadline is a planning estimate based on last cycle&#x27;s 8 January 2026 close, and required materials are assumed, not recorded. Only stanford.edu is on file as a link.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>Stanford ME houses robotics faculty including Monroe Kennedy, Sean Follmer, Steve Collins and Karen Liu, all affiliated with the new Stanford Robotics Center; manipulation and imitation learning sit largely in CS with Bohg and Finn. An open ME search of this kind usually seeks breadth, so a manipulation-learning candidate must argue a mechanical-engineering identity, not just a policy-learning one.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Mechanical engineering</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>not posted; planning estimate, not a posted date</dd><dt>Status</dt><dd>Expected based on prior cycle, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 72/100">72</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://umich.edu/" target="_blank" rel="noreferrer">Robotics faculty search</a>
+            <span class="inst">Michigan · Robotics</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 68</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>An open-area tenure-track assistant professor search in Michigan&#x27;s standalone Robotics Department in Ann Arbor. Nothing here is verified: the listing is a carry-forward from an earlier manual search, the deadline is a guess from last cycle&#x27;s 2025-12-01 close, and required materials were never recorded. Treat the December date as a planning marker only.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>Michigan Robotics is one of the few freestanding robotics departments in the US, housed in the Ford Robotics Building, and it is unusually deep in legged systems and manipulation: the Dynamic Legged Locomotion group works on bipeds like Cassie and Digit, Berenson works on planning and learning for manipulation, Jenkins on robot learning from humans, Gregg on legged and wearable robots. Recent work there includes learning-based mode switching for legged tasks. A general search in a department already strong in both of the candidate&#x27;s areas.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Robotics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>not posted; planning estimate, not a posted date</dd><dt>Status</dt><dd>Expected based on prior cycle, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 68/100">68</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.cmu.edu/" target="_blank" rel="noreferrer">Robotics Institute faculty search</a>
+            <span class="inst">CMU · Robotics Institute</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 68</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track assistant professor in the Robotics Institute at Carnegie Mellon, Pittsburgh, in robotics broadly. The posting details are unverified: no deadline, no materials list on file, only a prior-cycle close of 2025-12-15 and a generic cmu.edu link. Unusual feature is the breadth: RI hires across all robotics areas rather than to a named slot.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>RI is the largest robotics unit in the US, with deep strength in robot learning for manipulation and in legged robots, and CMU adds locomotion and soft-robotics faculty on the mechanical engineering side. New space at the Robotics Innovation Center in Hazelwood Green supports hardware-heavy work. A broad RI search most likely reflects steady annual growth plus embodied-AI expansion, not a single gap.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Robotics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Deadline</dt><dd>not posted; planning estimate, not a posted date</dd><dt>Status</dt><dd>Expected based on prior cycle, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 68/100">68</span>
+
+          </div>
+        </div>
+      
+        <div class="trow">
+          <span class="accent"></span>
+          <div style="min-width:0">
+            <a class="pos" href="https://www.washington.edu/" target="_blank" rel="noreferrer">ME robotics-related posting</a>
+            <span class="inst">UW · Mechanical Engineering</span>
+            <span class="docs-note">
+              <span class="state-none">CV</span> · <span class="state-none">Research statement</span> · <span class="state-none">Teaching statement</span> · <span class="state-none">Diversity statement</span> · <span class="state-none">Cover letter</span> · <span class="state-none">References</span>
+            </span>
+            <details class="more">
+              <summary>brief · fit 72</summary>
+              <div class="body">
+                
+                  <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track assistant professor in robotics in UW Mechanical Engineering, Seattle, reviewed during the 2026-27 cycle with a normal fall 2027 start. The record is unverified and second-hand: no deadline, no required-materials list, no named subarea beyond robotics. Treat the specifics as unconfirmed until the official ME ad appears.</p></div>
+                  <div class="brief-section"><div class="eyebrow">The school</div><p>UW ME&#x27;s robotics sits in its mechatronics and dynamical-systems area, with work on machine vision, control and automation such as Xu Chen&#x27;s MACS Lab and Steve Brunton&#x27;s data-driven control. Manipulation-learning depth at UW lives mainly in CSE&#x27;s robotics groups and the UW+Amazon Science Hub. A learned-manipulation hire in ME would most likely be meant to bridge those, not duplicate CSE.</p></div>
+                  
+                
+                <dl class="facts">
+                  <dt>Research area</dt><dd>Robotics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Unverified, never checked</dd>
+                  
+                </dl>
+              </div>
+            </details>
+          </div>
+          <div class="right">
+            <span class="due dim">rolling</span>
+            <span class="prio dim">0 of 6 ready</span>
+            
+            
+<span class="fit warm" title="Fit 72/100">72</span>
+
+          </div>
+        </div>
+      
+    </div>
+  
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Portfolio readiness</h2>
+    <span class="note-text">The baseline documents, and how many eligible applications ask for each</span>
+  </div>
+  <div class="docs" style="max-width:520px;margin-top:16px">
+    
+      <div class="doc">
+        <div class="doc-name">CV</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+      <div class="doc">
+        <div class="doc-name">Research statement</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+      <div class="doc">
+        <div class="doc-name">Teaching statement</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+      <div class="doc">
+        <div class="doc-name">Diversity statement</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+      <div class="doc">
+        <div class="doc-name">Cover letter</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+      <div class="doc">
+        <div class="doc-name">References</div>
+        <div class="doc-state state-none">not started · 2 of 2</div>
+        <div class="bar"><i class="fill-none" style="width:0%"></i></div>
+      </div>
+    
+  </div>
+</section>
+
+<footer>Mirrored from the local Faculty monitor. Nothing here can be edited; changes made on the monitoring machine appear on the next publish.</footer>
+
+
+
+</div>
+</body>
+</html>
