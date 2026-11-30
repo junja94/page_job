@@ -3,207 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Deadlines · Faculty monitor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* ---- tokens ----------------------------------------------------------
-   Two accents at matched chroma and lightness, hue varied: clay carries
-   urgency, olive carries readiness. Nothing else is coloured. */
+   Two accents, hue varied: clay (a red since Oct 2026) carries urgency and the
+   brand, olive carries readiness. Neutrals lean faintly warm toward the red. */
 :root {
-  --page: oklch(0.985 0.004 85);
-  --panel: oklch(0.995 0.003 85);
-  --panel-tint: oklch(0.965 0.005 85);
-  --row-selected: oklch(0.955 0.005 85);
+  --page: oklch(0.985 0.004 25);
+  --panel: oklch(0.995 0.003 25);
+  --panel-tint: oklch(0.965 0.005 25);
+  --row-selected: oklch(0.955 0.005 25);
+  --review-tint: oklch(0.977 0.011 25);
   --ink: oklch(0.28 0.010 265);
   --ink-strong: oklch(0.24 0.010 265);
   --ink-body: oklch(0.30 0.010 265);
-  --secondary: oklch(0.44 0.008 85);
-  --dim: oklch(0.52 0.008 85);
-  --line: oklch(0.86 0.006 85);
-  --line-heavy: oklch(0.84 0.006 85);
-  --line-light: oklch(0.91 0.006 85);
-  --track: oklch(0.90 0.006 85);
-  --sel-bg: oklch(0.91 0.006 85);
-  --box-empty: oklch(0.74 0.006 85);
-  --clay: oklch(0.52 0.15 45);
-  --clay-link: oklch(0.55 0.14 45);
-  --clay-dim: oklch(0.58 0.12 45);
+  --secondary: oklch(0.44 0.008 25);
+  --dim: oklch(0.52 0.008 25);
+  --line: oklch(0.86 0.006 25);
+  --line-heavy: oklch(0.84 0.006 25);
+  --line-light: oklch(0.91 0.006 25);
+  --track: oklch(0.90 0.006 25);
+  --sel-bg: oklch(0.91 0.006 25);
+  --box-empty: oklch(0.74 0.006 25);
+  --clay: oklch(0.52 0.18 25);
+  --clay-link: oklch(0.55 0.17 25);
+  --clay-dim: oklch(0.58 0.15 25);
   --olive: oklch(0.48 0.11 130);
   --sans: "Instrument Sans", -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink-strong); font-family: var(--sans); font-size: 14px; }
-::selection { background: oklch(0.55 0.14 45 / 0.18); }
+body { margin: 0; background: var(--page); color: var(--ink-strong); font-family: var(--sans); font-size: 16px;
+       border-top: 5px solid var(--clay); }
+::selection { background: oklch(0.55 0.17 25 / 0.18); }
 h1, h2, p { margin: 0; }
 a { color: var(--clay-link); text-decoration: none; }
-a:hover { color: oklch(0.45 0.13 45); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: oklch(0.45 0.16 25); text-decoration: underline; text-underline-offset: 3px; }
 
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 64px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px 64px; }
 .mono { font-family: var(--mono); }
 .dim { color: var(--dim); }
 .clay { color: var(--clay); }
 .ink { color: var(--ink); }
 .olive { color: var(--olive); }
 
-.eyebrow { font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
-.eyebrow.accent { color: oklch(0.53 0.14 45); }
-h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-.note-text { font-size: 12px; color: var(--dim); }
-.empty { font-size: 13px; color: var(--dim); padding: 18px 0; }
+.eyebrow { font-size: 13px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.eyebrow.accent { color: oklch(0.53 0.17 25); }
+h2 { font-size: 17.5px; font-weight: 600; letter-spacing: -0.01em; }
+.note-text { font-size: 14px; color: var(--dim); }
+.empty { font-size: 15px; color: var(--dim); padding: 18px 0; }
 
 /* ---- buttons --------------------------------------------------------- */
 button { font: inherit; cursor: pointer; }
-.btn { font-size: 12px; padding: 5px 12px; border: 1px solid oklch(0.80 0.006 85); border-radius: 6px;
+.btn { font-size: 14px; padding: 5px 12px; border: 1px solid oklch(0.80 0.006 25); border-radius: 6px;
        background: transparent; color: var(--ink); }
-.btn:hover { background: oklch(0.94 0.006 85); text-decoration: none; color: var(--ink); }
-.plain { font-size: 12px; padding: 0; border: 0; background: transparent; color: var(--dim); }
+.btn:hover { background: oklch(0.94 0.006 25); text-decoration: none; color: var(--ink); }
+.plain { font-size: 14px; padding: 0; border: 0; background: transparent; color: var(--dim); }
 .plain:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.accent-link { font-size: 12px; padding: 0; border: 0; background: transparent; color: var(--clay-link); }
+.accent-link { font-size: 14px; padding: 0; border: 0; background: transparent; color: var(--clay-link); }
 .accent-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* A pill that stays pressed: the runway's Hidden toggle. */
+.toggle { font-size: 13.5px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+          color: var(--secondary); background: transparent; }
+.toggle:hover { text-decoration: none; color: var(--ink-strong); background: var(--panel-tint); }
+.toggle[aria-pressed="true"] { background: var(--sel-bg); border-color: oklch(0.80 0.006 25); color: var(--ink-strong); }
 
 /* ---- header ---------------------------------------------------------- */
 header { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap;
          padding: 26px 0 18px; border-bottom: 1px solid var(--line); }
-.brand { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.brand { font-size: 18.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--clay); }
 nav { display: flex; gap: 4px; align-items: center; }
-nav a { font-size: 13px; padding: 5px 11px; border-radius: 6px; color: var(--dim); }
+nav a { font-size: 15px; padding: 5px 11px; border-radius: 6px; color: var(--dim); }
 nav a:hover { color: var(--ink); text-decoration: none; background: var(--panel-tint); }
-nav a.on { background: var(--sel-bg); color: var(--ink-strong); }
+nav a.on { background: oklch(0.94 0.035 25); color: var(--clay); }
 .scan { margin-left: auto; display: flex; align-items: center; gap: 14px;
-        font-size: 12px; color: var(--dim); font-family: var(--mono); }
+        font-size: 14px; color: var(--dim); font-family: var(--mono); }
 
-/* ---- hero ------------------------------------------------------------ */
-.hero { padding: 34px 0; border-bottom: 1px solid var(--line); }
-.count-row { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
-.count { font-size: 76px; line-height: 0.85; font-weight: 600; letter-spacing: -0.04em;
-         color: var(--clay); font-family: var(--mono); }
-.count-side { min-width: 0; padding-top: 4px; }
-.hero-pos { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: var(--ink-strong); }
-.hero-pos:hover { color: oklch(0.45 0.13 45); }
-.hero-inst { font-size: 14px; color: var(--secondary); margin-top: 3px; }
-.hero-date { font-size: 13px; color: var(--dim); margin-top: 10px; font-family: var(--mono); }
-.blocker { margin-top: 26px; padding-top: 18px; border-top: 1px solid oklch(0.89 0.006 85);
-           font-size: 14px; line-height: 1.55; color: var(--ink-body); max-width: 46ch; }
+.notice { margin-top: 18px; padding: 12px 16px; border-radius: 8px; background: oklch(0.95 0.03 25);
+          color: var(--ink-body); font-size: 15px; line-height: 1.5; }
 
-/* ---- portfolio readiness bars ---------------------------------------- */
-.docs { display: grid; gap: 13px; }
-.doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: baseline; }
-.doc-name { font-size: 14px; font-weight: 500; min-width: 0; }
-.doc-state { font-size: 12px; font-family: var(--mono); text-align: right; white-space: nowrap; }
-.bar { grid-column: 1 / -1; height: 3px; background: var(--track); border-radius: 2px; overflow: hidden; }
-.bar > i { display: block; height: 3px; border-radius: 2px; }
+
+/* ---- states of a deadline and its date ------------------------------- */
 .state-none { color: var(--dim); }
 .state-draft { color: var(--clay-dim); }
 .state-ready { color: var(--olive); }
-.fill-none { background: var(--track); }
-.fill-draft { background: var(--clay-dim); }
-.fill-ready { background: var(--olive); }
 
 /* ---- sections -------------------------------------------------------- */
 section { padding: 34px 0 0; }
 .section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.head-tools { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
 
-/* ---- deadline runway ------------------------------------------------- */
+/* ---- deadline runway -------------------------------------------------
+   Two lines a row. Seven columns: days, position (who is hiring, then the
+   ad's title), field, deadline, memo, score, applied. Long text is cut with an ellipsis and shown whole on hover, so a
+   row never grows past its two lines, except for the memo, which shows whole
+   and makes its row taller when it runs long. */
 .runway-head, .runway-row {
-  display: grid; grid-template-columns: 56px minmax(0, 1.8fr) minmax(0, 1.15fr) minmax(0, 1.7fr); gap: 20px;
+  display: grid; gap: 0 18px; align-items: start;
+  grid-template-columns: 50px minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.25fr) 178px 66px;
 }
-.runway-head { padding: 14px 0 8px; border-bottom: 1px solid var(--line-heavy);
-               font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 85); }
-.runway-row { padding: 18px 0; border-bottom: 1px solid var(--line-light); align-items: start; }
+.runway-head .head-applied { text-align: center; }
+/* The public mirror's rows: the same columns less Memo and Applied. */
+.runway.mirror .runway-head, .runway.mirror .runway-row {
+  grid-template-columns: 50px minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.85fr) 128px;
+}
+.runway-head { padding: 16px 0 8px; border-bottom: 1px solid var(--line-heavy);
+               font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 25); }
+.runway-row { padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line-light); border-radius: 4px; }
 .runway-row:hover { background: var(--panel-tint); }
-.days { font-family: var(--mono); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
-/* The whole position block is one link; hovering it lights the title only. */
-.row-link { display: block; text-decoration: none; }
+.runway-row.is-open { background: var(--row-selected); }
+/* A posting still to review is tinted, quietly; its track button says the rest. */
+.runway-row.to-review { background: var(--review-tint); }
+.runway-row.to-review:hover, .runway-row.to-review.is-open { background: oklch(0.965 0.016 25); }
+/* A row you hid: out of sight until the Hidden toggle, then dimmed in its place.
+   (display: grid above would otherwise override the hidden attribute.) */
+.runway-row[hidden] { display: none; }
+.runway.show-hidden .runway-row.is-hidden[hidden] { display: grid; }
+.runway-row.is-hidden > :not(.row-more) { opacity: 0.5; }
+.runway-row.is-hidden:hover > :not(.row-more) { opacity: 0.85; }
+/* A row whose deadline passed this season: listed last, dimmed, under its divider. */
+.runway-row.is-passed > :not(.row-more) { opacity: 0.6; }
+.runway-row.is-passed:hover > :not(.row-more), .runway-row.is-passed.is-open > :not(.row-more) { opacity: 0.9; }
+.runway-divider { padding: 18px 0 6px; border-bottom: 1px solid var(--line-heavy);
+                  font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 25); }
+.runway-divider[hidden] { display: none; }
+.runway.show-hidden .runway-divider[hidden] { display: block; }
+/* A row you scored will submit carries a clay edge. */
+.runway-row.is-high { box-shadow: inset 3px 0 0 var(--clay-link); }
+/* Both tags are in the markup; the row's state picks one, with or without a reload. */
+.tag-hidden { display: none; }
+.runway-row.is-hidden .tag-hidden { display: inline; }
+.runway-row.is-hidden .tag-live { display: none; }
+
+.cell-days .days { font-family: var(--mono); font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.cell-days .fit { margin-top: 3px; }
+.row-link { display: block; min-width: 0; text-decoration: none; }
 .row-link:hover { text-decoration: none; }
-.row-link:hover .row-title { color: oklch(0.45 0.13 45); text-decoration: underline; text-underline-offset: 3px; }
-.row-title { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink-strong); }
-.row-inst { display: block; font-size: 13px; color: var(--secondary); margin-top: 2px; }
-.row-inst .mono { font-size: 11px; color: var(--clay-link); margin-left: 4px; }
-.tag { font-size: 11px; font-family: var(--mono); }
-.row-links { display: flex; gap: 12px; align-items: baseline; margin-top: 7px; flex-wrap: wrap; }
-.row-links a { font-size: 12px; font-family: var(--mono); }
-.row-date { font-size: 13px; font-family: var(--mono); }
-.row-date-note { font-size: 12px; color: var(--dim); margin-top: 3px; line-height: 1.4; }
-.req-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; }
-.req-list .state-none { color: var(--dim); }
-.req-note { font-size: 11px; font-family: var(--mono); color: oklch(0.54 0.008 85); margin-top: 10px; }
+.row-link:hover .row-where { color: oklch(0.45 0.16 25); text-decoration: underline; text-underline-offset: 3px; }
+.row-where { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 15.5px; font-weight: 600;
+             letter-spacing: -0.01em; line-height: 1.4; color: var(--ink-strong); }
+.row-where .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-where .arrow { flex: none; font-weight: 400; font-size: 12.5px; color: var(--clay-link); }
+/* The department, unmistakable at a glance: its short label leads the row. */
+.row-where .dept { flex: none; align-self: center; font-family: var(--mono); font-size: 12px; font-weight: 600;
+                   letter-spacing: 0.03em; line-height: 1.6; padding: 0 6px; border-radius: 4px;
+                   color: oklch(0.985 0 0); background: var(--ink); }
+.row-title { display: block; font-size: 14px; line-height: 1.4; color: var(--secondary); margin-top: 1px;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { font-size: 12px; font-family: var(--mono); letter-spacing: 0.02em; margin-right: 6px; }
+/* The stage on the row's title line, one colour each: filled once you set it,
+   hollow while it is only derived (open the row to set it). */
+.tag.stage { display: inline-block; padding: 1px 6px; border-radius: 4px; line-height: 1.5; vertical-align: 1px; }
+.tag.stage.stage-materials { color: oklch(0.50 0.12 70); background: oklch(0.96 0.035 80); }
+.tag.stage.stage-ready { color: var(--olive); background: oklch(0.955 0.035 130); }
+.tag.stage.stage-submitted { color: oklch(0.46 0.13 255); background: oklch(0.955 0.025 255); }
+.tag.stage.stage-watching { color: var(--dim); background: var(--panel-tint); }
+.tag.stage.derived { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.row-field { font-size: 14px; line-height: 1.4; color: var(--secondary); padding-top: 2px;
+             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row-field.dim { color: var(--dim); }
+.row-date { font-size: 14.5px; font-family: var(--mono); line-height: 1.4; padding-top: 2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-date-note { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin-top: 1px;
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-date-start { font-size: 12.5px; }
+/* The score: three buttons on two lines (will submit and interested, then no
+   good fit beside the details chevron), the one you chose filled in. */
+.cell-acts { display: grid; grid-template-columns: auto auto; justify-content: end; align-items: center;
+             gap: 5px 6px; padding-top: 2px; }
+.cell-acts form { display: contents; }
+.act { font-size: 13px; line-height: 1.3; padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px;
+       background: var(--panel); color: var(--secondary); white-space: nowrap; }
+.act:hover { color: var(--ink-strong); border-color: oklch(0.76 0.008 25); }
+.act.accent { color: var(--clay-link); border-color: oklch(0.80 0.08 25); }
+.act.accent:hover { background: oklch(0.95 0.03 25); color: oklch(0.45 0.16 25); }
+.act.on { background: var(--sel-bg); border-color: oklch(0.78 0.006 25); color: var(--ink-strong); }
+.act.on.score-high { background: oklch(0.93 0.05 25); border-color: oklch(0.72 0.12 25); color: oklch(0.42 0.16 25);
+                     font-weight: 600; }
+.score.busy .act { opacity: 0.6; pointer-events: none; }
+/* Applied: a box, ticked in blue, with the day under it. */
+.cell-applied { display: flex; flex-direction: column; align-items: center; padding-top: 2px; }
+.cell-applied form { display: contents; }
+.applied { display: inline-flex; align-items: center; gap: 8px; padding: 2px; border: 0; background: none;
+           font: inherit; cursor: pointer; }
+.applied-box { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid oklch(0.78 0.006 25);
+               border-radius: 5px; background: var(--panel); color: transparent; font-size: 14px; font-weight: 700;
+               line-height: 1; }
+.applied:hover .applied-box { border-color: oklch(0.55 0.11 255); color: oklch(0.80 0.05 255); }
+.applied.on .applied-box { background: oklch(0.46 0.13 255); border-color: oklch(0.46 0.13 255); color: oklch(0.99 0 0); }
+.applied.on:hover .applied-box { background: oklch(0.54 0.12 255); color: oklch(0.99 0 0); }
+.applied-label { display: none; font-size: 13.5px; color: var(--secondary); }
+.applied-date { margin-top: 3px; font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--dim);
+                white-space: nowrap; }
+form.busy .applied { opacity: 0.6; pointer-events: none; }
+.sort { display: inline-flex; gap: 6px; align-items: baseline; }
+.sort-label { font-size: 13px; color: var(--dim); }
+.more-toggle { padding: 3px 7px; color: var(--dim); text-decoration: none; }
+.more-toggle:hover { text-decoration: none; }
+.more-toggle::before { content: "▾"; font-size: 12px; }
+.more-toggle[aria-expanded="true"]::before { content: "▴"; }
+
+/* The memo: quiet until it is used, and shown whole. Empty, it is one line;
+   with text, as many lines as the text takes (the textarea's rows for its
+   lines, the script for the exact height), so a long memo makes its row
+   taller rather than being cut. The box around the textarea carries the
+   border and padding. The save state rides the top edge so the row keeps its
+   height. */
+.memo { position: relative; }
+.memo-box { padding: 4px 8px; border: 1px solid var(--line-light); border-radius: 6px; }
+.memo-box:hover { border-color: var(--line); }
+.memo-box:focus-within { outline: 2px solid var(--clay-dim); outline-offset: -1px; border-color: transparent; background: var(--panel); }
+.memo textarea { display: block; width: 100%; font: inherit; font-size: 14px; line-height: 1.4; padding: 0; border: 0;
+                 background: transparent; color: var(--ink); resize: none; outline: none; overflow: hidden; }
+.memo textarea::placeholder { color: var(--box-empty); }
+/* Without the page's script a box is as tall as its rows attribute, an estimate: the rest can scroll. */
+html:not(.js) .memo textarea { overflow-y: auto; resize: vertical; }
+.memo-state { position: absolute; right: 6px; top: -8px; max-width: calc(100% - 12px); padding: 0 5px; font-size: 12px;
+              font-family: var(--mono); color: var(--dim); background: var(--page); border-radius: 3px; pointer-events: none;
+              white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.memo-state:empty { display: none; }
+.memo-save { font-size: 13px; font-family: var(--mono); margin-top: 3px; }
+.js .memo-save { display: none; }
+
+/* A row's details, opened below it across the whole row. */
+.row-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 36px;
+            padding: 4px 0 8px 68px; overflow-wrap: anywhere; }
+.row-more[hidden] { display: none; }
+.row-more > .panel-block, .row-more > div > .panel-block:first-child { margin-top: 10px; }
+.row-more .excerpt { font-size: 15px; line-height: 1.55; color: var(--ink-body); white-space: pre-line; }
+.status-rows { display: flex; flex-direction: column; gap: 8px; }
+
+
+/* ---- recent changes -------------------------------------------------- */
+.change-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 0 18px; padding: 12px 0;
+              border-bottom: 1px solid var(--line-light); font-size: 14px; }
+.change-row .mono { font-size: 13.5px; padding-top: 2px; }
+.change-title { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-strong); }
+.change-kind { color: var(--secondary); margin-top: 2px; }
 
 /* ---- forecast cards -------------------------------------------------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin-top: 14px; }
 /* Each card draws its own top rule, so an incomplete last row leaves no slab. */
 .card { display: block; padding: 18px 0; border-top: 1px solid var(--line); min-width: 0; color: inherit; text-decoration: none; }
 .card:hover { text-decoration: none; color: inherit; background: var(--panel-tint); }
-.card-window { font-size: 12px; font-family: var(--mono); margin-bottom: 9px; }
-.card-inst { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-.card-dept { font-size: 13px; color: var(--secondary); margin-top: 2px; }
-.card-basis { font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
+.card-window { font-size: 14px; font-family: var(--mono); margin-bottom: 9px; }
+.card-inst { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.card-dept { font-size: 15px; color: var(--secondary); margin-top: 2px; }
+.card-basis { font-size: 14px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
 
 /* ---- callout --------------------------------------------------------- */
 .callout { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-tint);
            padding: 16px 18px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-.callout p { font-size: 13px; color: oklch(0.32 0.010 265); line-height: 1.5; flex: 1; min-width: 240px; }
+.callout p { font-size: 15px; color: oklch(0.32 0.010 265); line-height: 1.5; flex: 1; min-width: 240px; }
 
-/* ---- tracker --------------------------------------------------------- */
-.panes { padding: 30px 0 0; display: flex; gap: 36px; flex-wrap: wrap; align-items: flex-start; }
-.pane-list { flex: 1 1 380px; min-width: 0; }
-.group { margin-bottom: 26px; }
-.group-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line-heavy); }
-.group-head .name { font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
-.group-head .count { font-size: 12px; color: var(--dim); font-family: var(--mono); }
-.group-head .hint { font-size: 12px; color: var(--dim); margin-left: auto; }
-.trow { display: grid; grid-template-columns: 3px minmax(0, 1.7fr) minmax(0, 0.9fr); gap: 14px;
-        padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line-light); align-items: start; }
-.trow:hover { background: var(--panel-tint); }
-.trow.on { background: var(--row-selected); }
-.trow[draggable] { cursor: grab; }
-.trow.dragging { opacity: 0.45; cursor: grabbing; }
-.group.over { background: var(--panel-tint); outline: 1px dashed var(--clay-dim); outline-offset: 4px; border-radius: 4px; }
-.group.over .empty { color: var(--clay); }
-.trow .accent { align-self: stretch; border-radius: 2px; background: transparent; }
-.trow.on .accent { background: var(--clay); }
-.trow .pos { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
-             color: var(--ink-strong); }
-.trow .pos:hover { color: oklch(0.45 0.13 45); }
-.inline-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-.inline-controls .chips { gap: 4px; }
-.chip.sm { font-size: 11px; padding: 2px 8px; }
-.trow .inst { display: block; font-size: 13px; color: var(--secondary); margin-top: 2px; }
-.trow .docs-note { display: block; font-size: 11px; font-family: var(--mono); color: oklch(0.54 0.008 85); margin-top: 7px; }
-.trow .right { text-align: right; }
-.trow .due { display: block; font-size: 13px; font-family: var(--mono); }
-.trow .prio { display: block; font-size: 11px; margin-top: 5px; }
 
-.panel { flex: 1 1 330px; min-width: 0; position: sticky; top: 16px;
-         border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 22px; }
-.panel-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; margin-top: 12px; }
-.panel-inst { font-size: 13px; color: var(--secondary); margin-top: 3px; }
-.panel-link { font-size: 12px; font-family: var(--mono); margin-top: 9px; display: inline-block; }
-.panel-due { font-size: 12px; font-family: var(--mono); color: var(--dim);
-             margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line-light); }
+/* ---- detail blocks (row details, the mirror's folded rows) ----------- */
 .panel-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-light); }
-.panel-block .label { font-size: 12px; font-weight: 600; color: var(--ink-body); margin-bottom: 10px; }
-.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; font-size: 12.5px; line-height: 1.45; }
-.facts dt { color: var(--dim); font-family: var(--mono); font-size: 11px; padding-top: 2px; }
-.facts dd { margin: 0; color: var(--ink-body); }
-.panel-doc { margin-bottom: 14px; }
-.panel-doc .head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-.panel-doc .head .name { font-size: 13px; font-weight: 500; }
-.panel-doc .head .origin { margin-left: auto; font-size: 11px; color: oklch(0.56 0.008 85); font-family: var(--mono); }
+.panel-block .label { font-size: 14px; font-weight: 600; color: var(--ink-body); margin-bottom: 10px; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; font-size: 14.5px; line-height: 1.45; }
+.facts dt { color: var(--dim); font-family: var(--mono); font-size: 13px; padding-top: 2px; }
+.facts dd { margin: 0; color: var(--ink-body); overflow-wrap: anywhere; }
 
 /* ---- brief ----------------------------------------------------------- */
 .brief-section { margin-top: 14px; }
 .brief-section .eyebrow { margin-bottom: 5px; }
-.brief-section p { font-size: 13px; line-height: 1.55; color: var(--ink-body); margin: 0 0 8px; }
-.brief-error { font-size: 12.5px; color: var(--clay); line-height: 1.45; }
+.brief-section p { font-size: 15px; line-height: 1.55; color: var(--ink-body); margin: 0 0 8px; }
+.brief-error { font-size: 14.5px; color: var(--clay); line-height: 1.45; }
 .upload { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; flex-wrap: wrap; }
 
 /* ---- fit badge and conditions ---------------------------------------- */
-.fit { display: inline-block; min-width: 34px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 500;
-       padding: 4px 6px; border-radius: 4px; margin-top: 6px; line-height: 1; }
+.fit { display: inline-block; min-width: 30px; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 500;
+       padding: 3px 5px; border-radius: 4px; margin-top: 6px; line-height: 1; }
 .fit.hot { background: var(--clay); color: oklch(0.99 0 0); }
 .fit.warm { background: var(--sel-bg); color: var(--ink-strong); }
 .fit.cold { background: var(--panel-tint); color: var(--dim); }
@@ -212,27 +287,29 @@ section { padding: 34px 0 0; }
 .right .fit { margin-top: 7px; }
 .conditions summary { display: flex; gap: 10px; align-items: baseline; cursor: pointer; list-style: none; }
 .conditions summary::-webkit-details-marker { display: none; }
-.conditions summary::before { content: "▸"; font-size: 10px; color: var(--dim); }
+.conditions summary::before { content: "▸"; font-size: 12px; color: var(--dim); }
 .conditions[open] summary::before { content: "▾"; }
 .conditions form { margin-top: 12px; }
-.conditions textarea { width: 100%; font: inherit; font-size: 13px; line-height: 1.5; padding: 10px 12px;
+.conditions textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px;
                        border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
-textarea.links { width: 100%; font: inherit; font-family: var(--mono); font-size: 12px; line-height: 1.6; padding: 10px 12px;
+textarea.links { width: 100%; font: inherit; font-family: var(--mono); font-size: 14px; line-height: 1.6; padding: 10px 12px;
                  border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
-.reading { font-size: 12.5px; line-height: 1.5; color: var(--ink-body); }
+.reading { font-size: 14.5px; line-height: 1.5; color: var(--ink-body); }
 
 /* ---- chips and segmented controls ------------------------------------ */
-.chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { font-size: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
+.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chips form { display: contents; }
+.chip { font-size: 14px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
         background: transparent; color: var(--dim); }
-.chip:hover { background: oklch(0.94 0.006 85); }
-.chip.on { background: var(--sel-bg); border-color: oklch(0.80 0.006 85); color: var(--ink-strong); }
+.chip:hover { background: oklch(0.94 0.006 25); }
+.chip.on { background: var(--sel-bg); border-color: oklch(0.80 0.006 25); color: var(--ink-strong); }
+.chip.sm { font-size: 13px; padding: 2px 9px; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 /* Dividers sit between segments only; the first must not double the container border. */
-.seg button { flex: 1; font-size: 11.5px; padding: 6px 4px; border: 0; border-left: 1px solid var(--line);
+.seg button { flex: 1; font-size: 13.5px; padding: 6px 4px; border: 0; border-left: 1px solid var(--line);
               background: transparent; color: var(--dim); white-space: nowrap; }
 .seg button:first-of-type { border-left: 0; }
-.seg button:hover { background: oklch(0.94 0.006 85); }
+.seg button:hover { background: oklch(0.94 0.006 25); }
 .seg button.on { background: var(--sel-bg); color: var(--ink-strong); font-weight: 500; }
 .seg.tight button { flex: none; padding: 6px 12px; }
 
@@ -240,41 +317,36 @@ textarea.links { width: 100%; font: inherit; font-family: var(--mono); font-size
 .columns { padding: 30px 0 0; display: flex; gap: 44px; flex-wrap: wrap; align-items: flex-start; }
 .col-main { flex: 1 1 400px; min-width: 0; }
 .col-side { flex: 1 1 300px; min-width: 0; }
-.lede { font-size: 13px; color: oklch(0.46 0.008 85); margin: 4px 0 20px; line-height: 1.5; max-width: 52ch; }
-.mat-row { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 85);
+.lede { font-size: 15px; color: oklch(0.46 0.008 25); margin: 4px 0 20px; line-height: 1.5; max-width: 52ch; }
+.mat-row { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 25);
            display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; }
-.mat-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-.mat-used { font-size: 12px; color: var(--dim); margin-top: 3px; font-family: var(--mono); }
-.pref-group { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 85); }
-.opt-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-body); }
+.mat-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.mat-used { font-size: 14px; color: var(--dim); margin-top: 3px; font-family: var(--mono); }
+.pref-group { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 25); }
+.opt-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--ink-body); }
 .opt-row + .opt-row { margin-top: 10px; }
-.opt-row select { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line);
+.opt-row select { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--line);
                   border-radius: 6px; background: var(--panel); color: var(--ink); }
 
 /* ---- static mirror --------------------------------------------------- */
 .stamp { color: var(--dim); }
-.more { margin-top: 10px; }
-.more summary { font-size: 12px; font-family: var(--mono); color: var(--clay-link); cursor: pointer; list-style: none; }
-.more summary::-webkit-details-marker { display: none; }
-.more summary::before { content: "▸ "; color: var(--dim); }
-.more[open] summary::before { content: "▾ "; }
-.more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.more .body { padding: 6px 0 4px; }
-.more .facts { margin-top: 14px; }
-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); line-height: 1.5; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); line-height: 1.5; }
 
 /* ---- narrow viewports ------------------------------------------------ */
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .runway-head { display: none; }
-  .runway-row { grid-template-columns: 56px minmax(0, 1fr); gap: 10px 16px; }
-  .runway-row > :nth-child(3), .runway-row > :nth-child(4) { grid-column: 2; }
+  /* The days stay in the margin; every other cell stacks beside them. */
+  .runway-row { grid-template-columns: 50px minmax(0, 1fr); gap: 6px 14px; }
+  .runway-row > * { grid-column: 2; }
+  .runway-row > .cell-days { grid-column: 1; }
+  .runway-row > .cell-acts { justify-content: start; }
+  .runway-row > .cell-applied { flex-direction: row; align-items: baseline; gap: 10px; }
+  .applied-label { display: inline; }
+  .runway-row > .row-more { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .row-where .name, .row-title, .row-date-note { white-space: normal; }
 }
 @media (max-width: 720px) {
   .wrap { padding: 0 18px 48px; }
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero-left { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .hero-right { padding: 28px 0; }
-  .count { font-size: 60px; }
 }
 </style>
 </head>
@@ -287,118 +359,2169 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     
     <nav>
       <a href="./" class="on">Deadlines</a>
-      <a href="watching.html" class="">Watching</a>
     </nav>
     <span class="note-text">read-only mirror</span>
     <div class="scan">
-      <span>2 open · 10 need checking</span>
-      <span class="stamp">Updated 11 Sep 2026, 22:31 KST</span>
+      <span>31 open · 4 need checking</span>
+      <span class="stamp">Updated 30 Nov 2026, 10:49 KST</span>
     </div>
   
 </header>
 
 
 
-<section class="hero">
-  <div class="eyebrow accent" style="margin-bottom:14px">Next deadline</div>
-  
-    <div class="count-row">
-      <div class="count">65</div>
-      <div class="count-side">
-        <div class="eyebrow" style="font-weight:400;margin-bottom:8px">days out</div>
-        <a class="hero-pos" href="https://www.bu.edu/" target="_blank" rel="noreferrer">Physical AI Assistant Professor</a>
-        <div class="hero-inst">BU · Mechanical Engineering</div>
-        <div class="hero-date">Nov 15, 2026 · not verified</div>
-      </div>
-    </div>
-    <p class="blocker">Blocking: CV, research statement, teaching statement, diversity statement, cover letter, references.</p>
-  
-</section>
 
-<section>
+
+<section class="runway mirror" id="runway">
   <div class="section-head">
     <h2>Deadline runway</h2>
-    <span class="note-text">Next 90 days</span>
+    <span class="note-text">Next 90 days · 9 passed since Oct 1</span>
   </div>
 
   <div class="runway-head">
-    <span>Days</span><span>Position</span><span>Deadline</span><span>Documents required</span>
+    <span>Days</span><span>Position</span><span>Field</span><span>Deadline</span><span>Score</span>
   </div>
 
   
-    <div class="runway-row">
-      <div>
-        <div class="days ink">65</div>
-        
-<span class="fit hot" title="Keyword match 80/100">80</span>
+    
+    
+<div class="runway-row is-high" id="c4" data-row="c4">
+  <div class="cell-days">
+    <div class="days clay">0</div>
+    
+<span class="fit warm stale" title="Keyword match 65/100 — brief outdated">65</span>
 
-      </div>
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.bu.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Physical AI Assistant Professor</span>
-          <span class="row-inst">BU · Mechanical Engineering <span class="mono">university site ↗</span></span>
-        </a>
-      </div>
-      <div style="min-width:0">
-        <div class="row-date state-draft">Nov 15, 2026</div>
-        <div class="row-date-note">Full consideration</div>
-      </div>
-      <div style="min-width:0">
-        <ul class="req-list">
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aa.stanford.edu/get-involved/open-faculty-positions" target="_blank" rel="noreferrer" title="2026-27 Aero/Astro Faculty Openings — posting ↗">
+      <span class="row-where" title="Stanford · Aeronautics and Astronautics — posting ↗"><span class="dept">AA</span><span class="name">Stanford · Aeronautics and Astronautics</span><span class="arrow">↗</span></span>
+      <span class="row-title">2026-27 Aero/Astro Faculty Openings</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration">Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Nov 30, 2026">Nov 30, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c4" data-more="c4" aria-controls="more-c4" aria-expanded="false" aria-label="Details for 2026-27 Aero/Astro Faculty Openings" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c4" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 65</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford Aero/Astro seeks one tenure-track or tenured faculty member at Assistant, untenured Associate or tenured Associate level, across aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion and space exploration. The framing is a &#x27;renaissance&#x27; of aerospace: zero-emission flight, new autonomy modalities, robotic space exploration. Unusual feature: a single very broad search spanning nearly the whole department, with three staggered dates and no recorded materials list.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>The department&#x27;s autonomy side is deep: Pavone&#x27;s Autonomous Systems Lab, the Aerospace Robotics Lab, Schwager&#x27;s Multi-robot Systems Lab, plus Bansal, Kochenderfer and D&#x27;Amico on autonomous systems and controls. Design and propulsion sit with Alonso&#x27;s Aerospace Design Lab, Farhat&#x27;s group, and the APEX planetary exploration lab. A broad search like this usually reflects growth or retirement replacement rather than one narrow gap.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Oct 15, 2026 (high confidence) — &quot;In order to receive the best possible consideration, please submit your application by October 15, 2026, when the review of files will begin.&quot;</dd><dt>Full consideration</dt><dd>Oct 31, 2026 (high confidence) — &quot;To receive full consideration, applications must be submitted by October 31, 2026.&quot;</dd><dt>Final close</dt><dd>Nov 30, 2026 (high confidence) — &quot;Our search will remain open until November 30, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
           
-            <li class="state-draft" title="draft">CV</li>
-          
-            <li class="state-none" title="not started">Research statement</li>
-          
-            <li class="state-none" title="not started">Teaching statement</li>
-          
-            <li class="state-none" title="not started">Diversity statement</li>
-          
-            <li class="state-none" title="not started">Cover letter</li>
-          
-            <li class="state-none" title="not started">References</li>
-          
-        </ul>
-        <div class="req-note">0 of 6 ready</div>
+        </dl>
       </div>
     </div>
+  </div>
+</div>
+
   
-    <div class="runway-row">
-      <div>
-        <div class="days ink">70</div>
-        
-<span class="fit hot" title="Keyword match 82/100">82</span>
+    
+    
+<div class="runway-row" id="c71" data-row="c71">
+  <div class="cell-days">
+    <div class="days clay">0</div>
+    
 
-      </div>
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.bu.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Frontiers of Robotics Assistant Professor</span>
-          <span class="row-inst">BU · Mechanical Engineering <span class="mono">university site ↗</span></span>
-        </a>
-      </div>
-      <div style="min-width:0">
-        <div class="row-date state-draft">Nov 20, 2026</div>
-        <div class="row-date-note">Full consideration</div>
-      </div>
-      <div style="min-width:0">
-        <ul class="req-list">
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.cis.upenn.edu/open-faculty-positions/" target="_blank" rel="noreferrer" title="CIS Tenured or Tenure-track Positions 2027 — posting ↗">
+      <span class="row-where" title="Penn · Computer and Information Science — posting ↗"><span class="dept">CIS</span><span class="name">Penn · Computer and Information Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">CIS Tenured or Tenure-track Positions 2027</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of CS; special interest in theory, security, AI incl. AI systems">All areas of CS; special interest in theory, security, AI incl. AI systems</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Nov 30, 2026">Nov 30, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c71" data-more="c71" aria-controls="more-c71" aria-expanded="false" aria-label="Details for CIS Tenured or Tenure-track Positions 2027" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c71" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of CS; special interest in theory, security, AI incl. AI systems</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Full consideration</dt><dd>Nov 30, 2026 (high confidence) — &quot;To ensure full consideration, applicants are encouraged to apply by November 30th, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
           
-            <li class="state-none" title="not started">CV</li>
-          
-            <li class="state-none" title="not started">Research statement</li>
-          
-            <li class="state-none" title="not started">Teaching statement</li>
-          
-            <li class="state-none" title="not started">Diversity statement</li>
-          
-            <li class="state-none" title="not started">Cover letter</li>
-          
-            <li class="state-none" title="not started">References</li>
-          
-        </ul>
-        <div class="req-note">0 of 6 ready</div>
+        </dl>
       </div>
     </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c8" data-row="c8">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 50/100 — brief outdated">50</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://meche.mit.edu/faculty-positions" target="_blank" rel="noreferrer" title="Faculty Positions in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="MIT · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">MIT · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty Positions in Mechanical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Design Engineering; Ocean Science and Engineering; Thermal/Energy Engineering">Design Engineering; Ocean Science and Engineering; Thermal/Energy Engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c8" data-more="c8" aria-controls="more-c8" aria-expanded="false" aria-label="Details for Faculty Positions in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c8" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 50</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>MIT Mechanical Engineering is running its annual open faculty search, assistant professor tenure-track, with appointments starting July 1, 2027. The 2026-27 cycle names three areas only: Design Engineering, Ocean Science and Engineering, and Thermal/Energy Engineering. The quoted Controls/Instrumentation/Robotics text on file is from the prior cycle and is not in this year&#x27;s list.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>MechE spans design (Ideation Lab, DeCoDE), ocean engineering tied to MIT Sea Grant and the MIT-WHOI Joint Program, and a deep thermal bench anchored by the Rohsenow Kendall Heat Transfer Laboratory. Listed topics lean hard toward design for and with AI, sustainable design, marine autonomy and AI ship design, and electrification of heat, cooling, data-center energy and industrial decarbonization. This reads as a rotating-area replenishment search, not one targeted hire.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Design Engineering; Ocean Science and Engineering; Thermal/Energy Engineering</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Application deadline</dt><dd>Dec 1, 2026 (high confidence) — &quot;Early applications are encouraged, and applications must be received by December 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c38" data-row="c38">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://faculty-searches.mit.edu/soe/aeroastro" target="_blank" rel="noreferrer" title="Tenure-Track Faculty Position in Aeronautics and Astronautics — posting ↗">
+      <span class="row-where" title="MIT · Aeronautics and Astronautics — posting ↗"><span class="dept">AA</span><span class="name">MIT · Aeronautics and Astronautics</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenure-Track Faculty Position</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Speed, safety, and certifiability including human-AI teaming, novel aircraft design …">Speed, safety, and certifiability including human-AI teaming, novel aircraft design …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c38" data-more="c38" aria-controls="more-c38" aria-expanded="false" aria-label="Details for Tenure-Track Faculty Position in Aeronautics and Astronautics" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c38" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>MIT AeroAstro is hiring tenure-track assistant professors in any aerospace discipline, with this cycle focused on four 2026 strategic-plan areas: AI-enabled aerospace design and operations with speed, safety and certifiability including human-AI teaming; novel aircraft, propulsion and next-generation ATC; small satellites and constellations with edge computing and embedded autonomy; and long-duration human spaceflight. Start date July 1, 2027. The unusual element is the explicit tie to a published strategic plan.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>The relevant groups are the Aerospace Controls Lab (How, Bobu), Luca Carlone&#x27;s SPARK Lab, Julie Shah&#x27;s Interactive Robotics Group, Chuchu Fan&#x27;s REALM on reliable autonomy, ARCLab (Linares), Cahoy&#x27;s small-satellite work, and the Human Systems and Aerospace Physiology labs. The posting most likely reflects strategic-plan build-out in certifiable AI autonomy and space systems rather than replacement hiring.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Speed, safety, and certifiability including human-AI teaming, novel aircraft design …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;To ensure full consideration, complete applications should be received by 1 December 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c39" data-row="c39">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://faculty-searches.mit.edu/soe/eecs/" target="_blank" rel="noreferrer" title="Faculty Positions in Electrical Engineering and Computer Science — posting ↗">
+      <span class="row-where" title="MIT · Electrical Engineering and Computer Science — posting ↗"><span class="dept">EECS</span><span class="name">MIT · Electrical Engineering and Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty Positions in Electrical Engineering and Computer Science</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Any area of electrical engineering, computer science …">Any area of electrical engineering, computer science …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c39" data-more="c39" aria-controls="more-c39" aria-expanded="false" aria-label="Details for Faculty Positions in Electrical Engineering and Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c39" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>MIT EECS is hiring tenure-track assistant professors starting July 1, 2027, open to any area of electrical engineering, computer science, or artificial intelligence and decision making. Posted pay is $143,000-$150,000 for a 9-month appointment. The unusual feature is the total absence of a named area: the search is department-wide, with untenured associate or senior appointments possible in special cases.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>EECS runs through three faculty-hiring areas, one of which is Artificial Intelligence and Decision Making, and robotics faculty sit mostly in CSAIL groups such as the Distributed Robotics Laboratory and the Robot Locomotion Group, with the cross-departmental Robotics@MIT umbrella alongside. A department-wide open search of this kind is an annual standing call rather than a targeted hire, so area fit is decided by the committee, not the ad.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Any area of electrical engineering, computer science …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Application deadline</dt><dd>Dec 1, 2026 (high confidence) — &quot;Complete applications should be received by December 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c44" data-row="c44">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apol-recruit.ucsd.edu/JPF04649" target="_blank" rel="noreferrer" title="Assistant Professor, Computer Science and Engineering (all areas) — posting ↗">
+      <span class="row-where" title="UC San Diego · Computer Science and Engineering — posting ↗"><span class="dept">CSE</span><span class="name">UC San Diego · Computer Science and Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Computer Science and Engineering (all areas)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="In computer science, computer engineering and bioinformatics">In computer science, computer engineering and bioinformatics</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Review begins">Review begins</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c44" data-more="c44" aria-controls="more-c44" aria-expanded="false" aria-label="Details for Assistant Professor, Computer Science and Engineering (all areas)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c44" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UC San Diego CSE is running an open-area tenure-track Assistant Professor search across all of computer science, computer engineering and bioinformatics. It names affiliated centers including the Contextual Robotics Institute, HDSI, SDSC, CalIT2 and the Design Lab. Unusual feature: no research area is specified at all, and the posting urges early submission rather than fixing a hard deadline.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>CSE has over 70 faculty and about 1,000 graduate students, with robotics concentrated through the Contextual Robotics Institute&#x27;s three thrusts: autonomous systems, cyber-physical technologies and medical robotics. Relevant people include Henrik Christensen (autonomous vehicles, cognitive robotics), Laurel Riek (human-robot interaction, healthcare robotics) and ECE-primary Michael Yip (surgical robotics). This reads as a broad department-wide search where a robotics hire competes against ML, systems and theory candidates.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>In computer science, computer engineering and bioinformatics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Dec 1, 2026 (high confidence) — &quot;Next review date: Tuesday, Dec 1, 2026 at 11:59pm (Pacific Time)&quot;</dd><dt>Final close</dt><dd>Jun 2, 2027 (high confidence) — &quot;Final date: Wednesday, Jun 2, 2027 at 11:59pm (Pacific Time)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c49" data-row="c49">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.ese.upenn.edu/open-faculty-positions" target="_blank" rel="noreferrer" title="ESE Open Faculty Positions — posting ↗">
+      <span class="row-where" title="Penn · Electrical and Systems Engineering — posting ↗"><span class="dept">ESE</span><span class="name">Penn · Electrical and Systems Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">ESE Open Faculty Positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Decision Systems, Artificial Intelligence, and Computer Engineering">Decision Systems, Artificial Intelligence, and Computer Engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Review begins">Review begins</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c49" data-more="c49" aria-controls="more-c49" aria-expanded="false" aria-label="Details for ESE Open Faculty Positions" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c49" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Penn ESE is hiring multiple tenured/tenure-track faculty at all ranks, emphasising Decision Systems, Artificial Intelligence, and Computer Engineering. It wants AI tied to real application domains such as energy, transportation and healthcare, or to operational and strategic decisions in complex systems, plus hardware-software co-design in computer engineering. Unusual: it explicitly prizes leadership in cross-disciplinary collaboration.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ESE hosts the controls and learning-for-control cluster around Pappas, Matni, Chaudhari and Loquercio, with Koditschek emeritus, all tied into the GRASP Lab and the PRECISE Center for cyber-physical systems. Robotics candidates are read through GRASP, shared with MEAM and CIS. The search most likely reflects growth in decision-making under uncertainty, learning-enabled autonomy and efficient computing hardware.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Decision Systems, Artificial Intelligence, and Computer Engineering</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Dec 1, 2026 (high confidence) — &quot;Review of applications will begin on December 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c51" data-row="c51">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 72/100 — brief outdated">72</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://academicjobsonline.org/ajo/jobs/32962" target="_blank" rel="noreferrer" title="Tenured/Tenure-track faculty — posting ↗">
+      <span class="row-where" title="Cornell · Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">Cornell · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenured/Tenure-track faculty</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of electrical and computer engineering, at all ranks of seniority …">All areas of electrical and computer engineering, at all ranks of seniority …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c51" data-more="c51" aria-controls="more-c51" aria-expanded="false" aria-label="Details for Tenured/Tenure-track faculty" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c51" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 72</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Cornell&#x27;s School of Electrical and Computer Engineering is hiring multiple tenure-track faculty at all ranks for the Ithaca campus, across all ECE areas. Named priorities are computer engineering (AI hardware, architecture, digital VLSI), robotics, semiconductor devices, plasma science, and quantum devices. Unusual feature: robotics is listed in an ECE search, not a mechanical engineering one.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Cornell robotics spans perception, control, learning, planning and human-robot interaction, with aerial, legged, automotive, humanoid and multi-robot platforms, coordinated through a cross-college Robotics graduate field that includes ECE, MAE and CS faculty. Labs named publicly include the Collective Embodied Intelligence Lab and the Verifiable Robotics Research Group. This search most likely reflects ECE building its share of that university-wide robotics effort alongside its microelectronics core.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of electrical and computer engineering, at all ranks of seniority …</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;Applications received by December 1, 2026 will receive full consideration.&quot;</dd><dt>Final close</dt><dd>Jan 15, 2027 (high confidence) — &quot;Closing Date: January 15, 2027&quot;</dd><dt>Application deadline</dt><dd>Jan 15, 2027 (high confidence) — &quot;Closing Date: January 15, 2027&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c52" data-row="c52">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 52/100 — brief outdated">52</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://academicjobsonline.org/ajo/jobs/33017" target="_blank" rel="noreferrer" title="Tenured, Tenure-Track — posting ↗">
+      <span class="row-where" title="Cornell · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">Cornell · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenured, Tenure-Track</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Systems, Artificial Intelligence—especially in Natural Language Processing …">Systems, Artificial Intelligence—especially in Natural Language Processing …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c52" data-more="c52" aria-controls="more-c52" aria-expanded="false" aria-label="Details for Tenured, Tenure-Track" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c52" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 52</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Cornell CS is running a broad open-rank tenured/tenure-track search for its Ithaca campus, within the Bowers College of Computing and Information Science. All areas of CS are welcome, with stated emphasis on Systems, AI (especially NLP, large language models, and AI for Science), computer vision, and security. Deadline listed as December 1, 2026. Unusually, the department spans Ithaca and New York City campuses, though teaching for these posts is Ithaca-based.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Cornell CS has a substantial robotics and embodied-AI presence, including Tapomayukh Bhattacharjee on robot manipulation and assistive robotics, plus language-grounding work by Yoav Artzi and human-robot interaction strength in Information Science. Robotics is not named among the priority areas, so this reads as a general excellence search in which a roboticist must compete as an AI, systems, or vision candidate.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Systems, Artificial Intelligence—especially in Natural Language Processing …</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;To ensure full consideration, applications should be received by December 1, 2026, but applications will be accepted until all positions are filled.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c54" data-row="c54">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+<span class="fit warm stale" title="Keyword match 50/100 — brief outdated">50</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://engineering.purdue.edu/ECE/Academics/Graduates/Announcements/Tenure-Track%20Assistant%20Professor%20Position%20at%20ECE%20Princeton%20University" target="_blank" rel="noreferrer" title="Assistant Professor of Electrical and Computer Engineering (devices focus) — posting ↗">
+      <span class="row-where" title="Princeton · Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">Princeton · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Electrical and Computer Engineering (devices focus)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Devices and device integration">Devices and device integration</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts September 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c54" data-more="c54" aria-controls="more-c54" aria-expanded="false" aria-label="Details for Assistant Professor of Electrical and Computer Engineering (devices focus)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c54" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 50</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Princeton ECE is hiring one tenure-track assistant professor, open to all ECE areas but with a stated special focus on devices and/or device integration. Start date preferred September 1, 2027, review beginning November 2026, applications via Interfolio 190824 by December 1, 2026. Unusual feature: the posting explicitly allows a joint appointment with another department or program.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Princeton ECE&#x27;s Materials and Devices group spans nanoelectronics, thin-film and organic semiconductors, photonics and quantum hardware, with faculty including Sturm, Rand, Gmachl, de Leon, Rodriguez and Sengupta, plus heavy traffic with the Princeton Materials Institute, Andlinger Center and PPPL. The &#x27;device integration&#x27; wording most likely reflects wanting someone bridging new materials or devices to functioning systems, not a pure materials physicist.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Devices and device integration</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts September 1, 2027</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;For full consideration, please submit applications at https://apply.interfolio.com/190824 no later than December 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c70" data-row="c70">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/computer-science-assistant-or-untenured-associate-professor-stanford-university-california-united-states-7b5a8eac-558e-4ede-b82f-b25e0f0b801c" target="_blank" rel="noreferrer" title="Computer Science Assistant or Untenured Associate Professor — posting ↗">
+      <span class="row-where" title="Stanford · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">Stanford · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant or Untenured Associate Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of computer science">All areas of computer science</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c70" data-more="c70" aria-controls="more-c70" aria-expanded="false" aria-label="Details for Computer Science Assistant or Untenured Associate Professor" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c70" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of computer science</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;The review of applications will begin on December 1, 2026, and applicants are strongly encouraged to submit complete applications by that date for full consideration; however, applications will continue to be accepted until January 4, 2027.&quot;</dd><dt>Review begins</dt><dd>Dec 1, 2026 (high confidence) — &quot;The review of applications will begin on December 1, 2026, and applicants are strongly encouraged to submit complete applications by that date for full consideration; however, applications will continue to be accepted until January 4, 2027.&quot;</dd><dt>Final close</dt><dd>Jan 4, 2027 (high confidence) — &quot;The review of applications will begin on December 1, 2026, and applicants are strongly encouraged to submit complete applications by that date for full consideration; however, applications will continue to be accepted until January 4, 2027.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c72" data-row="c72">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.cs.columbia.edu/open-positions/" target="_blank" rel="noreferrer" title="Assistant Professor or Associate Professor of Computer Science — posting ↗">
+      <span class="row-where" title="Columbia · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">Columbia · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant Professor or Associate Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of computer science">All areas of computer science</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Review begins">Review begins</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c72" data-more="c72" aria-controls="more-c72" aria-expanded="false" aria-label="Details for Assistant Professor or Associate Professor of Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c72" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of computer science</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Review begins</dt><dd>Dec 1, 2026 (high confidence) — &quot;Review of applications will begin on December 1, 2026 and will continue until the position is filled. (apply.interfolio.com/196554)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c74" data-row="c74">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://academicjobsonline.org/ajo/jobs/33223" target="_blank" rel="noreferrer" title="Assistant Professor in Computer Science (AI, broadly defined) — posting ↗">
+      <span class="row-where" title="BU · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">BU · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Computer Science (AI, broadly defined)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="AI broadly: AI agents, AI for health and science, NLP, responsible AI">AI broadly: AI agents, AI for health and science, NLP, responsible AI</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c74" data-more="c74" aria-controls="more-c74" aria-expanded="false" aria-label="Details for Assistant Professor in Computer Science (AI, broadly defined)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c74" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>AI broadly: AI agents, AI for health and science, NLP, responsible AI</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Review begins</dt><dd>Nov 15, 2026 (high confidence) — &quot;Review of applications will begin on November 15, 2026, and will continue a rolling basis.&quot;</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (high confidence) — &quot;Applications received by December 1, 2026, will receive full consideration&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c29" data-row="c29">
+  <div class="cell-days">
+    <div class="days clay">4</div>
+    
+<span class="fit warm stale" title="Keyword match 55/100 — brief outdated">55</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://northeastern.wd1.myworkdayjobs.com/careers/job/Boston-MA-Main-Campus/Assistant--Associate--Full-Professor---College-of-Engineering---Mechanical-and-Industrial-Engineering---Boston_R142462-1" target="_blank" rel="noreferrer" title="Assistant/Associate/Full Professor – Mechanical and Industrial Engineering – Critical Infrastructure &amp; Cyber-AI Security — posting ↗">
+      <span class="row-where" title="Northeastern · Mechanical and Industrial Engineering — posting ↗"><span class="dept">MIE</span><span class="name">Northeastern · Mechanical and Industrial Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Critical Infrastructure &amp; Cyber-AI Security</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Advanced manufacturing for future semiconductor materials and energy storage systems …">Advanced manufacturing for future semiconductor materials and energy storage systems …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 4, 2026">Dec 4, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c29" data-more="c29" aria-controls="more-c29" aria-expanded="false" aria-label="Details for Assistant/Associate/Full Professor – Mechanical and Industrial Engineering – Critical Infrastructure &amp; Cyber-AI Security" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c29" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 55</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Northeastern MIE is hiring at open rank (Assistant through Full, tenure/tenure-track) in advanced manufacturing for future semiconductor materials and energy storage, explicitly tied to CHIPS-Act priorities in semiconductors, batteries and energy storage. The unusual part is the framing: the search sits under a critical-infrastructure and cyber-AI security umbrella, so manufacturing is pitched as national resilience. Listed subareas include advanced semiconductor materials processing and heterogeneous integration.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>MIE has roughly 70 teaching and tenured/tenure-track faculty, about $12M annual research expenditures, and hosts the NSF Center for High-rate Nanomanufacturing plus the new Center for Advanced Materials for Resiliency, which links cryptography, AI, infrastructure resilience and manufacturing. Existing strength spans nanomanufacturing and nanomaterials integration, battery electrode mechanics, and thermal/energy materials. The search most likely staffs CAMR and the CHIPS-aligned semiconductor-manufacturing push.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Advanced manufacturing for future semiconductor materials and energy storage systems …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Application deadline</dt><dd>Dec 4, 2026 (high confidence) — &quot;The deadline for submitting applications is December 4, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c42" data-row="c42">
+  <div class="cell-days">
+    <div class="days clay">6</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://applications.caltech.edu/jobs/ee" target="_blank" rel="noreferrer" title="Faculty Position in Electrical Engineering — posting ↗">
+      <span class="row-where" title="Caltech · Electrical Engineering — posting ↗"><span class="dept">EE</span><span class="name">Caltech · Electrical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty Position in Electrical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Information systems, including decision systems, systems for science, distributed systems …">Information systems, including decision systems, systems for science, distributed systems …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 6, 2026">Dec 6, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c42" data-more="c42" aria-controls="more-c42" aria-expanded="false" aria-label="Details for Faculty Position in Electrical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c42" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Caltech&#x27;s Division of Engineering and Applied Science is hiring open-rank tenure-track faculty in Electrical Engineering, with preference for assistant professor, across the broad area of information systems: decision systems, systems for science, distributed systems, sensing, signal processing, data science, energy systems, control, robotics, AI and human-in-the-loop systems. Unusually, it explicitly expects collaboration with JPL and named Caltech centers.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Caltech EE is small, foundational and deliberately interdisciplinary, with strong control, learning-for-control and autonomy activity tied to CAST (directed by Aaron Ames) and to Soon-Jo Chung&#x27;s aerospace robotics group, plus the S2I sensing center and the Chen neuroscience institute. The posting most likely reflects a broad, candidate-driven search for one or two exceptional people rather than a narrow slot, with JPL proximity a real draw.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Information systems, including decision systems, systems for science, distributed systems …</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Nov 8, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Application deadline</dt><dd>Dec 6, 2026 (high confidence) — &quot;Applications Due: December 6, 2026&quot;</dd><dt>Full consideration</dt><dd>Dec 6, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c40" data-row="c40">
+  <div class="cell-days">
+    <div class="days clay">7</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aprecruit.berkeley.edu/JPF05591" target="_blank" rel="noreferrer" title="Assistant/ Associate/ Full Professor - Electrical Engineering &amp; Computer Sciences — posting ↗">
+      <span class="row-where" title="UC Berkeley · Electrical Engineering and Computer Sciences — posting ↗"><span class="dept">EECS</span><span class="name">UC Berkeley · Electrical Engineering and Computer Sciences</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant/ Associate/ Full Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="With priority given to overall originality and promise versus sub-area of specialization">With priority given to overall originality and promise versus sub-area of specialization</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 7, 2026">Dec 7, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c40" data-more="c40" aria-controls="more-c40" aria-expanded="false" aria-label="Details for Assistant/ Associate/ Full Professor - Electrical Engineering &amp; Computer Sciences" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c40" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UC Berkeley EECS is hiring up to seven ladder-rank faculty at Assistant, Associate or Full Professor, open to all research areas, with appointments starting July 1, 2027. The posting states priority goes to &quot;overall originality and promise versus sub-area of specialization.&quot; Unusual feature: it also flags targeted initiatives in quantum computing and in AI, Inequality, and Society, and invites separate applications for each EECS listing.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>EECS spans the College of Engineering and the College of Computing, Data Science, and Society, with robotics concentrated in BAIR and the Berkeley Robotics and Intelligent Machines lab (Abbeel, Goldberg in IEOR/EECS, Maharbiz in micro-robotics), while legged, aerial and control-heavy robotics sits largely in Mechanical Engineering (Sreenath, Mueller, Horowitz, Stuart, Tomlin&#x27;s circle). This is a broad annual open-area search, not an area-specific one.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>With priority given to overall originality and promise versus sub-area of specialization</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Final close</dt><dd>Dec 7, 2026 (high confidence) — &quot;Final date: Monday, Dec 7, 2026 at 11:59pm (Pacific Time)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c43" data-row="c43">
+  <div class="cell-days">
+    <div class="days clay">7</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apol-recruit.ucsd.edu/JPF04656" target="_blank" rel="noreferrer" title="Assistant, Associate, or Full Professor (Ladder Rank): Robotics, Power Systems, or Semiconductors — posting ↗">
+      <span class="row-where" title="UC San Diego · Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">UC San Diego · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant, Associate, or Full Professor (Ladder Rank) – Robotics, Power Systems, or Semiconductors</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="In electrical engineering and computer engineering">In electrical engineering and computer engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 7, 2026">Dec 7, 2026</div>
+    <div class="row-date-note" title="Review begins">Review begins</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c43" data-more="c43" aria-controls="more-c43" aria-expanded="false" aria-label="Details for Assistant, Associate, or Full Professor (Ladder Rank): Robotics, Power Systems, or Semiconductors" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c43" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UC San Diego ECE seeks ladder-rank faculty at open rank in robotics, power electronics and systems, RF circuits and power amplifiers, semiconductors and advanced packaging, or quantum information processing. JPF04656, open Sep 28, 2026, full consideration Dec 7, 2026, closing Jun 30, 2027. Unusual feature: one requisition spans four unrelated hardware-heavy areas, so the robotics slot may be only a fraction of the hires.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ECE has over 60 faculty and 950 graduate students in the Jacobs School. Robotics sits in the Contextual Robotics Institute, organised around autonomous systems, cyber-physical technologies and medical robotics, with ECE robotics faculty including Nikolay Atanasov (Existential Robotics Lab, perception and planning) and Michael Yip (ARCLab, medical robotics). Power work is anchored by the Power Management Integration Center. This search most likely backfills hardware and systems strength rather than adding more learning-centric robotics.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>In electrical engineering and computer engineering</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Dec 7, 2026 (high confidence) — &quot;Review of applications will commence on December 7, 2026, and continue until the position is filled.&quot;</dd><dt>Full consideration</dt><dd>Dec 7, 2026 (high confidence) — &quot;Review of applications will commence on December 7, 2026, and continue until the position is filled.&quot;</dd><dt>Final close</dt><dd>Jun 30, 2027 (high confidence) — &quot;Final date: Wednesday, Jun 30, 2027 at 11:59pm (Pacific Time)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c57" data-row="c57">
+  <div class="cell-days">
+    <div class="days clay">7</div>
+    
+<span class="fit cold stale" title="Keyword match 20/100 — brief outdated">20</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aprecruit.berkeley.edu/JPF05584" target="_blank" rel="noreferrer" title="Assistant / Associate Professor – Electronic, Functional, and Quantum Materials – Electrical Engineering &amp; Computer Sciences and Materials Science &amp; Engineering — posting ↗">
+      <span class="row-where" title="UC Berkeley · Electrical Engineering and Computer Sciences — posting ↗"><span class="dept">EECS</span><span class="name">UC Berkeley · Electrical Engineering and Computer Sciences</span><span class="arrow">↗</span></span>
+      <span class="row-title">Electronic, Functional, and Quantum Materials</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="electrical engineering">electrical engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 7, 2026">Dec 7, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c57" data-more="c57" aria-controls="more-c57" aria-expanded="false" aria-label="Details for Assistant / Associate Professor – Electronic, Functional, and Quantum Materials – Electrical Engineering &amp; Computer Sciences and Materials Science &amp; Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c57" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 20</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UC Berkeley seeks one faculty member in Electronic, Functional, and Quantum Materials, open at tenure-track Assistant or tenured Associate level, closing Dec 7, 2026. The unusual feature is the appointment itself: a 50/50 joint split between EECS and Materials Science &amp; Engineering, so the hire must be credible to two departments. Scope spans discovery, synthesis, and devices; listed salary range is roughly $111K–$163K and three letters are noted at the Assistant level.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Berkeley EECS and MSE sit beside the Marvell Nanofabrication Laboratory, the Molecular Foundry, and LBNL, giving unusually deep growth, characterization, and fab access. MSE faculty in this space include Junqiao Wu and Zakaria Al Balushi, who are publicizing the search. The joint listing most likely reflects a device-plus-materials replacement hire at the semiconductor/quantum-materials interface rather than a systems or robotics line.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>electrical engineering</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Dec 7, 2026 (high confidence) — &quot;Final date: Monday, Dec 7, 2026 at 11:59pm (Pacific Time) (aprecruit.berkeley.edu/JPF05584)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c80" data-row="c80">
+  <div class="cell-days">
+    <div class="days clay">11</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aprecruit.berkeley.edu/JPF05619" target="_blank" rel="noreferrer" title="Assistant/Associate/Full Professor - AI and the Physical Sciences — posting ↗">
+      <span class="row-where" title="UC Berkeley · Electrical Engineering and Computer Sciences — posting ↗"><span class="dept">EECS</span><span class="name">UC Berkeley · Electrical Engineering and Computer Sciences</span><span class="arrow">↗</span></span>
+      <span class="row-title">AI and the Physical Sciences</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="AI and the Physical Sciences">AI and the Physical Sciences</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 11, 2026">Dec 11, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c80" data-more="c80" aria-controls="more-c80" aria-expanded="false" aria-label="Details for Assistant/Associate/Full Professor - AI and the Physical Sciences" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c80" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>AI and the Physical Sciences</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Final close</dt><dd>Dec 11, 2026 (high confidence) — &quot;Final date: Friday, Dec 11, 2026 at 11:59pm (Pacific Time)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c33" data-row="c33">
+  <div class="cell-days">
+    <div class="days clay">13</div>
+    
+<span class="fit warm stale" title="Keyword match 55/100 — brief outdated">55</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/assistant-or-untenured-associate-professor-in-electrical-engineering-stanford-university-california-united-states-fdec0dd4-db8e-4f93-9e33-239d1e5dfd29" target="_blank" rel="noreferrer" title="Assistant or Untenured Associate Professor in Electrical Engineering — posting ↗">
+      <span class="row-where" title="Stanford · Electrical Engineering — posting ↗"><span class="dept">EE</span><span class="name">Stanford · Electrical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant or Untenured Associate Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Electrical and computer engineering, broadly defined; research combining information sciences and physical devices">Electrical and computer engineering, broadly defined; research combining information sciences and physical devices</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 13, 2026">Dec 13, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c33" data-more="c33" aria-controls="more-c33" aria-expanded="false" aria-label="Details for Assistant or Untenured Associate Professor in Electrical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c33" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 55</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford EE is hiring one tenure-track Assistant or untenured Associate Professor in electrical and computer engineering broadly defined, with stated interest in work that combines information sciences and physical devices. Applications close 11:59PM Sunday, December 13, 2026. Unusually, research and teaching statements are capped at 3-5 pages combined and letters are requested only after submission.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Stanford EE organises itself around Physical Technology &amp; Science, Information Systems &amp; Science, and their overlap, with labs including the Information Systems Laboratory (control, optimisation, signal processing, learning) and device/nanofab groups in the Allen Center and Stanford Nanofabrication Facility. The &#x27;information sciences plus physical devices&#x27; phrasing points squarely at that overlap: embodied sensing, computational imaging, intelligent hardware. No named faculty priorities are given in the posting.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Electrical and computer engineering, broadly defined; research combining information sciences and physical devices</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Dec 13, 2026 (high confidence) — &quot;Applications will be accepted until 11:59PM on Sunday, December 13, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c41" data-row="c41">
+  <div class="cell-days">
+    <div class="days clay">14</div>
+    
+<span class="fit warm stale" title="Keyword match 72/100 — brief outdated">72</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://applications.caltech.edu/jobs/isc" target="_blank" rel="noreferrer" title="Faculty Position in the Engineering and Applied Science Division: Information, Systems and Computing (ISC) — posting ↗">
+      <span class="row-where" title="Caltech · Engineering and Applied Science — posting ↗"><span class="dept">EAS</span><span class="name">Caltech · Engineering and Applied Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Information, Systems and Computing (ISC)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Information, Systems, and Computing">Information, Systems, and Computing</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 14, 2026">Dec 14, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c41" data-more="c41" aria-controls="more-c41" aria-expanded="false" aria-label="Details for Faculty Position in the Engineering and Applied Science Division: Information, Systems and Computing (ISC)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c41" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 72</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Caltech&#x27;s Engineering and Applied Science Division is running one joint open-rank tenure-track search across Computing + Mathematical Sciences, Electrical Engineering, and Mechanical and Civil Engineering, under the banner Information, Systems and Computing. Named areas span applied/computational math, machine learning, optimization, control and dynamics, robotics and autonomy, signal processing, information theory and quantum computation. The unusual part: the hire picks their department, or a combination, after the fact.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>In the candidate&#x27;s area the relevant home is MCE plus the Control and Dynamical Systems option, with CAST, the Center for Autonomous Systems and Technologies, as the shared robotics hub, directed by Aaron Ames, and Soon-Jo Chung&#x27;s autonomous robotics and control group in aerospace. JPL collaboration is explicitly anticipated. The search most likely reflects a division-level bet on learning, control and autonomy rather than a single departmental vacancy.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Information, Systems, and Computing</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Nov 16, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 16th. Full consideration will be given to applications that are completed by December 14, 2026 .&quot;</dd><dt>Application deadline</dt><dd>Dec 14, 2026 (high confidence) — &quot;Applications Due: December 14, 2026&quot;</dd><dt>Full consideration</dt><dd>Dec 14, 2026 (high confidence) — &quot;Full consideration will be given to applications that are completed by December 14, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c15" data-row="c15">
+  <div class="cell-days">
+    <div class="days clay">15</div>
+    
+<span class="fit hot stale" title="Keyword match 82/100 — brief outdated">82</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/189994" target="_blank" rel="noreferrer" title="Assistant Professor, Tenure Track - Robotics in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="UW · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">UW · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Robotics in Mechanical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Robotics (any ME subdiscipline, focus on robotics)">Robotics (any ME subdiscipline, focus on robotics)</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 15, 2026">Dec 15, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c15" data-more="c15" aria-controls="more-c15" aria-expanded="false" aria-label="Details for Assistant Professor, Tenure Track - Robotics in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c15" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 82</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UW Mechanical Engineering is hiring two tenure-track faculty, including an Assistant Professor in robotics open to any ME subdiscipline with a robotics focus (position 188014, opened 7/21/2026, Interfolio 189994). Salary is posted as $12,000–$17,900 per month, unusually explicit. The stated full-consideration date, December 15, 2026, is low-confidence; the ME site still links last year&#x27;s posting 175651.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ME robotics spans insect-scale aerial robots (Fuller), manipulation and multi-robot coordination for aircraft assembly and manufacturing (Chen, Banerjee), rehabilitation and movement (Steele, Rombokas), with data-driven control via Brunton. The College just launched an MS in Robotics and Applied Robotics certificate, chaired by ME&#x27;s Xu Chen, plus the Boeing BARC and UW–Amazon Science Hub. The search most likely builds teaching and research capacity for that new program.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Robotics (any ME subdiscipline, focus on robotics)</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 15, 2026 (high confidence) — &quot;To ensure full consideration of your application, please submit all materials no later than December 15, 2026. (apply.interfolio.com/189994)&quot;</dd><dt>Status</dt><dd>Open until filled, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c36" data-row="c36">
+  <div class="cell-days">
+    <div class="days clay">15</div>
+    
+<span class="fit hot stale" title="Keyword match 75/100 — brief outdated">75</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/190130" target="_blank" rel="noreferrer" title="Assistant Professor, Tenure Track - Mechanical Engineering — posting ↗">
+      <span class="row-where" title="UW · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">UW · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant Professor, Tenure Track</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Any area of mechanical engineering (two positions); robotics, manufacturing, AI and controls named">Any area of mechanical engineering (two positions); robotics, manufacturing, AI and controls named</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 15, 2026">Dec 15, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c36" data-more="c36" aria-controls="more-c36" aria-expanded="false" aria-label="Details for Assistant Professor, Tenure Track - Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c36" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 75</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UW Mechanical Engineering is hiring two tenure-track assistant professors, open to any area of mechanical engineering, with robotics, manufacturing, AI and controls named. Salary is posted at $12,000–$17,900 per month, which is unusually explicit. The December 15, 2026 full-consideration date is recorded at low confidence and should be verified on Interfolio.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ME lists dynamical systems and mechatronics plus advanced manufacturing among its research areas, with labs including Xu Chen&#x27;s Mechatronics, Automation and Control Systems Lab, Sawyer Fuller&#x27;s Autonomous Insect Robotics Lab, Steve Brunton&#x27;s data-driven dynamics group, and Krithika Manohar in learning for control. ME is also feeding courses into UW&#x27;s new college-wide robotics graduate program, so this likely builds that pipeline alongside CSE&#x27;s separate robotics department.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Any area of mechanical engineering (two positions); robotics, manufacturing, AI and controls named</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 15, 2026 (high confidence) — &quot;To ensure full consideration of your application, please submit all materials no later than December 15, 2026. (apply.interfolio.com/190130)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c37" data-row="c37">
+  <div class="cell-days">
+    <div class="days clay">15</div>
+    
+<span class="fit cold stale" title="Keyword match 35/100 — brief outdated">35</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.isye.gatech.edu/isye-employment-opportunities?position=8206" target="_blank" rel="noreferrer" title="Endowed Faculty Positions — posting ↗">
+      <span class="row-where" title="Georgia Tech · H. Milton Stewart School of Industrial and Systems Engineering — posting ↗"><span class="dept">ISE</span><span class="name">Georgia Tech · Industrial and Systems Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Endowed Faculty Positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field dim">Not stated</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 15, 2026">Dec 15, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c37" data-more="c37" aria-controls="more-c37" aria-expanded="false" aria-label="Details for Endowed Faculty Positions" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c37" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 35</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Georgia Tech ISyE lists endowed faculty positions among many openings; the scraped text is just the school&#x27;s job-menu, not a real ad. Historically ISyE&#x27;s endowed searches target senior candidates (chairs and professorships), while assistant-professor hiring runs through a separate open-rank tenure-track search covering all ISyE-relevant areas. The unusual thing: the rank recorded here (assistant) likely does not match what an endowed line is for.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ISyE is the top-ranked IE department in the US, strong in optimization, statistics and machine learning, supply chain and logistics, and health systems, with an AI-manufacturing center (MSAI) spanning machine learning, robotics, quality engineering, reliability and manufacturing systems. Robotics work there is manufacturing- and analytics-flavored rather than mechanism- or control-hardware-flavored. This listing most likely reflects a standing endowed-chair recruitment plus the school&#x27;s annual multi-position tenure-track search.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 15, 2026 (high confidence) — &quot;To receive full consideration, please submit your application by December 15, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c14" data-row="c14">
+  <div class="cell-days">
+    <div class="days clay">16</div>
+    
+<span class="fit hot stale" title="Keyword match 78/100 — brief outdated">78</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.ri.cmu.edu/about/hiring-faculty-positions/" target="_blank" rel="noreferrer" title="Faculty Positions at Carnegie Mellon University&#x27;s Robotics Institute — posting ↗">
+      <span class="row-where" title="CMU · Robotics Institute — posting ↗"><span class="dept">RI</span><span class="name">CMU · Robotics Institute</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty Positions at Carnegie Mellon University&#x27;s Robotics Institute</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of robotics">All areas of robotics</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 16, 2026">Dec 16, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts Fall 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c14" data-more="c14" aria-controls="more-c14" aria-expanded="false" aria-label="Details for Faculty Positions at Carnegie Mellon University&#x27;s Robotics Institute" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c14" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 78</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Carnegie Mellon&#x27;s Robotics Institute is hiring faculty at all levels and all tracks (tenure, research, systems, teaching), explicitly open to all areas of robotics and to computer science, mechanical and electrical engineering approaches. The target here is tenure-track Assistant Professor starting Fall 2027. The unusual part is the single multi-track application: the same submission is read for tenure-track, research, systems and teaching faculty lines.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>RI sits inside the School of Computer Science and organizes its work around sensing and perception, reasoning, action, and field robotics, with mining, agriculture, aerial, underwater and planetary platforms. It is the largest robotics department in the US, with NREC for contract field systems. The search most likely reflects routine annual growth across the whole institute, not one targeted subarea.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of robotics</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts Fall 2027</dd><dt>Final close</dt><dd>Dec 16, 2026 (high confidence) — &quot;Application closes: December 16, 2026&quot;</dd><dt>Full consideration</dt><dd>Dec 16, 2026 (high confidence) — &quot;For full consideration of your application, please submit your materials by no later than (Application Close Date: December 16, 2026).&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c67" data-row="c67">
+  <div class="cell-days">
+    <div class="days clay">31</div>
+    
+<span class="fit warm stale" title="Keyword match 55/100 — brief outdated">55</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://careers.hprod.onehcm.usg.edu/psc/careers/CAREERS/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&amp;Action=U&amp;FOCUS=Applicant&amp;SiteId=3000&amp;JobOpeningId=305209&amp;PostingSeq=1" target="_blank" rel="noreferrer" title="Tenure Track (Open Rank) AI: Foundations and Applications — posting ↗">
+      <span class="row-where" title="Georgia Tech · School of Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">Georgia Tech · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenure Track (Open Rank) AI – Foundations and Applications</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="AI for science and engineering: AI for control and robotics, reinforcement learning, physical AI, multi-agent systems, computer vision and multimodal learning">AI for science and engineering: AI for control and robotics, reinforcement learning, physical AI, multi-agent systems, computer vision and multimodal learning</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 31, 2026">Dec 31, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c67" data-more="c67" aria-controls="more-c67" aria-expanded="false" aria-label="Details for Tenure Track (Open Rank) AI: Foundations and Applications" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c67" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 55</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Job ID 305209 is an open-rank tenure-track search in AI foundations and applications, and it sits in Georgia Tech&#x27;s School of Electrical and Computer Engineering, not the Woodruff School as the monitor recorded. ECE names AI for control and robotics, reinforcement learning, physical AI, multi-agent systems, computer vision and multimodal learning, robust and responsible AI, generative AI and foundation models, and mathematical foundations of learning. The posting on file does not state a deadline or required materials.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>ECE is one of the largest ECE schools in the US and anchors AI for science and engineering at Georgia Tech, with strong controls, robotics and signal processing groups and adjacency to IRIM and the ML Center. The Woodruff School separately runs an AI and Informatics for ME research group and an AI Manufacturing Pilot Facility. This search most likely reflects an institute-wide AI cluster push rather than a mechanical engineering line.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>AI for science and engineering: AI for control and robotics, reinforcement learning, physical AI, multi-agent systems, computer vision and multimodal learning</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 31, 2026 (high confidence) — &quot;To receive full consideration, interested applicants should submit their materials on or before December 31, 2026. (GT careers job 305209)&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-high" id="c69" data-row="c69">
+  <div class="cell-days">
+    <div class="days clay">35</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/assistant-professor-untenured-associate-professor-or-tenured-associate-professor-in-mechanical-engineering-stanford-university-california-united-states" target="_blank" rel="noreferrer" title="Assistant Professor, Untenured Associate Professor, or Tenured Associate Professor in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="Stanford · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Stanford · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant Professor, Untenured Associate Professor, or Tenured Associate Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Core ME incl. dynamics/controls/robotics; experimental methods incl. autonomous laboratory platforms; AI methods for design">Core ME incl. dynamics/controls/robotics; experimental methods incl. autonomous laboratory platforms; AI methods for design</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Jan 4, 2027">Jan 4, 2027</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c69" data-more="c69" aria-controls="more-c69" aria-expanded="false" aria-label="Details for Assistant Professor, Untenured Associate Professor, or Tenured Associate Professor in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c69" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Core ME incl. dynamics/controls/robotics; experimental methods incl. autonomous laboratory platforms; AI methods for design</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Final close</dt><dd>Jan 4, 2027 (high confidence) — &quot;Applications will be accepted until January 4, 2027.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c77" data-row="c77">
+  <div class="cell-days">
+    <div class="days ink">41</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultyapplication.postech.ac.kr/invitation/mechanical-engineering/2026%eb%85%84-%ed%95%98%eb%b0%98%ea%b8%b0-%ea%b8%b0%ea%b3%84%ea%b3%b5%ed%95%99%ea%b3%bc-%ec%a0%84%ec%9e%84%ea%b5%90%ec%9b%90-%ec%b4%88%eb%b9%99-%ea%b3%b5%ea%b3%a02/" target="_blank" rel="noreferrer" title="Full-Time Faculty Positions in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="POSTECH · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">POSTECH · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Full-Time Faculty Positions in Mechanical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Physical AI and Intelligent Robotic Systems: learning-based robotics and control, robot locomotion and mobility, robotic manipulation, embodied intelligence, sim-to-real robot learning (the call also covers biofabrication and energy systems)">Physical AI and Intelligent Robotic Systems: learning-based robotics and control, robot locomotion and mobility, robotic manipulation, embodied intelligence, sim-to-real robot learning (the call also covers biofabrication and energy systems)</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Jan 10, 2027">Jan 10, 2027</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts First half of 2027 (negotiable)</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c77" data-more="c77" aria-controls="more-c77" aria-expanded="false" aria-label="Details for Full-Time Faculty Positions in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c77" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Physical AI and Intelligent Robotic Systems: learning-based robotics and control, robot locomotion and mobility, robotic manipulation, embodied intelligence, sim-to-real robot learning (the call also covers biofabrication and energy systems)</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts First half of 2027 (negotiable)</dd><dt>Application deadline</dt><dd>Jan 10, 2027 (high confidence) — &quot;제출기한 및 문의처: 2027년 1월 10일&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c79" data-row="c79">
+  <div class="cell-days">
+    <div class="days ink">41</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://ethz.ch/en/the-eth-zurich/working-teaching-and-research/faculty/faculty-affairs/ausgeschriebene-professuren/ingenieurwissenschaften/APTT_Robotic_Systems.html" target="_blank" rel="noreferrer" title="Assistant Professor (Tenure Track) of Learning for Robotic Systems in Computer Science — posting ↗">
+      <span class="row-where" title="ETH Zurich · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">ETH Zurich · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Learning for Robotic Systems in Computer Science</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Machine learning for autonomous robotic systems: reinforcement learning, learning from demonstration, vision-language-action models, continual and transfer learning, autonomous physical agents in real-world environments">Machine learning for autonomous robotic systems: reinforcement learning, learning from demonstration, vision-language-action models, continual and transfer learning, autonomous physical agents in real-world environments</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Jan 10, 2027">Jan 10, 2027</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c79" data-more="c79" aria-controls="more-c79" aria-expanded="false" aria-label="Details for Assistant Professor (Tenure Track) of Learning for Robotic Systems in Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c79" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Machine learning for autonomous robotic systems: reinforcement learning, learning from demonstration, vision-language-action models, continual and transfer learning, autonomous physical agents in real-world environments</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Jan 10, 2027 (high confidence) — &quot;The closing date for applications is 10 January 2027.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c50" data-row="c50">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://ap.washington.edu/ahr/position-details/?job_id=192386" target="_blank" rel="noreferrer" title="Open Rank (tenure-track) Professor in the Paul G. Allen School of Computer Science &amp; Engineering — posting ↗">
+      <span class="row-where" title="UW · Paul G. Allen School of Computer Science &amp; Engineering — posting ↗"><span class="dept">CSE</span><span class="name">UW · Computer Science &amp; Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Open Rank (tenure-track) Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of computer science and computer engineering">All areas of computer science and computer engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Open until filled">Open until filled</div>
+    <div class="row-date-note" title="Full consideration, passed 15 days ago; still reviewed as applications arrive">Full consideration passed Nov 15</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts September 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c50" data-more="c50" aria-controls="more-c50" aria-expanded="false" aria-label="Details for Open Rank (tenure-track) Professor in the Paul G. Allen School of Computer Science &amp; Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c50" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>UW&#x27;s Allen School is hiring multiple tenure-track faculty at open rank across all areas of computer science and computer engineering, starting September 1, 2027. The posting names no specific area, so the field is defined by the candidate. Unusually, it publishes explicit monthly salary bands by rank ($12,300–$16,500/month for Assistant over a 9-month service period).</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>The Allen School runs a substantial robotics group spanning the Personal Robotics Lab, Robotics and State Estimation Lab, Robot Learning Lab and Human-Centered Robotics Lab, with strength in manipulation, state estimation, robot learning and HRI. The school advertises deep interdisciplinary ties and applied work in health, accessibility and global development. This is a broad annual cohort search, not a targeted one.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of computer science and computer engineering</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts September 1, 2027</dd><dt>Full consideration</dt><dd>Nov 15, 2026 (high confidence) — &quot;To ensure full consideration of your application, please submit all materials no later than November 15, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c75" data-row="c75">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://jobs.chronicle.com/job/38043928/" target="_blank" rel="noreferrer" title="Open Rank Professor, Physical AI, Robotics and Autonomous Systems — posting ↗">
+      <span class="row-where" title="Northeastern · Communication Sciences and Disorders (Bouvé) — posting ↗"><span class="dept">CSD</span><span class="name">Northeastern · Communication Sciences and Disorders</span><span class="arrow">↗</span></span>
+      <span class="row-title">Physical AI, Robotics and Autonomous Systems</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Physical AI and robotics for health: socially assistive robotics, assistive technology, wearable biosensors">Physical AI and robotics for health: socially assistive robotics, assistive technology, wearable biosensors</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts Academic year 2027-28 or 2028-29</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c75" data-more="c75" aria-controls="more-c75" aria-expanded="false" aria-label="Details for Open Rank Professor, Physical AI, Robotics and Autonomous Systems" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c75" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Physical AI and robotics for health: socially assistive robotics, assistive technology, wearable biosensors</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts Academic year 2027-28 or 2028-29</dd><dt>Status</dt><dd>Open, checked Nov 17</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    <div class="runway-divider">Passed since Oct 1 · still open as far as the bot knows</div>
+    
+    
+<div class="runway-row is-passed" id="c1" data-row="c1">
+  <div class="cell-days">
+    <div class="days dim">−15</div>
+    
+<span class="fit warm stale" title="Keyword match 72/100 — brief outdated">72</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://academicjobsonline.org/ajo/jobs/32665" target="_blank" rel="noreferrer" title="Physical AI Assistant Professor — posting ↗">
+      <span class="row-where" title="BU · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">BU · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Physical AI Assistant Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Intelligent systems and physical AI">Intelligent systems and physical AI</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Nov 15, 2026">Nov 15, 2026</div>
+    <div class="row-date-note" title="Full consideration, passed 15 days ago">Passed · full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c1" data-more="c1" aria-controls="more-c1" aria-expanded="false" aria-label="Details for Physical AI Assistant Professor" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c1" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 72</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track Assistant Professor in BU Mechanical Engineering, aimed at the frontiers of intelligent systems and physical AI, with applications by November 15, 2026 given full consideration. The unusual part is that BU ME is running two parallel robotics-adjacent searches this cycle, a Physical AI one and a separate Frontiers of Robotics one, and the ad explicitly welcomes candidates who extend core strengths in advanced manufacturing, aerospace, biomechanics and related areas.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>BU ME has an established robotics and autonomy cluster, including Sean Andersson, Roberto Tron and Alyssa Pierson in control and multi-agent systems, plus soft and medical robotics through Sheila Russo and Tommaso Ranzani. Many ME faculty hold joint appointments in the Division of Systems Engineering, with Hariri Institute ties. The search most likely reflects growth in embodied AI following senior departures and a college-wide AI push.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Intelligent systems and physical AI</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Nov 15, 2026 (high confidence) — &quot;Applications received by November 15, 2026 will be given full consideration.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c2" data-row="c2">
+  <div class="cell-days">
+    <div class="days dim">−15</div>
+    
+<span class="fit hot stale" title="Keyword match 75/100 — brief outdated">75</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://academicjobsonline.org/ajo/jobs/32666" target="_blank" rel="noreferrer" title="Frontiers of Robotics Assistant Professor — posting ↗">
+      <span class="row-where" title="BU · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">BU · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Frontiers of Robotics</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Robotics first; other ME areas also considered">Robotics first; other ME areas also considered</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Nov 15, 2026">Nov 15, 2026</div>
+    <div class="row-date-note" title="Full consideration, passed 15 days ago">Passed · full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c2" data-more="c2" aria-controls="more-c2" aria-expanded="false" aria-label="Details for Frontiers of Robotics Assistant Professor" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c2" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 75</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Tenure-track Assistant Professor in BU&#x27;s Mechanical Engineering department, Boston, aimed primarily at candidates working &quot;at the frontiers of robotics in mechanical engineering,&quot; with related framings mentioning intelligent systems and physical AI. The department also welcomes strong candidates in other core ME areas. Unusual point: it is one of a pair of ME searches BU ran, and the Nov 15 deadline on file is unverified against the official AJO listing.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>BU ME robotics is strongest in soft, medical and material robotics: Sheila Russo (Material Robotics Lab, surgical and origami-inspired devices), Tommaso Ranzani (soft robotics, ME/BME/MSE), and Andrew Sabelhaus (Soft Robotics Control Lab, control and safe human-robot interaction). Controls and autonomy sit largely in Systems Engineering&#x27;s BU Robotics Laboratory in EPIC. The search most likely reflects a push toward learning-based, physical-AI robotics complementing that hardware core.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Robotics first; other ME areas also considered</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Nov 15, 2026 (high confidence) — &quot;Applications received by November 15, 2026 will be given full consideration.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c53" data-row="c53">
+  <div class="cell-days">
+    <div class="days dim">−15</div>
+    
+<span class="fit warm stale" title="Keyword match 55/100 — brief outdated">55</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://jobs.chronicle.com/job/38044361/tenure-track-professor-in-computer-science/" target="_blank" rel="noreferrer" title="Tenure-Track Professor in Computer Science — posting ↗">
+      <span class="row-where" title="Harvard · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">Harvard · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenure-Track Professor</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="AI and intelligence research">AI and intelligence research</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Nov 15, 2026">Nov 15, 2026</div>
+    <div class="row-date-note" title="Review begins, passed 15 days ago">Passed · review begins</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts July 1, 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c53" data-more="c53" aria-controls="more-c53" aria-expanded="false" aria-label="Details for Tenure-Track Professor in Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c53" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 55</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Harvard SEAS seeks a tenure-track Assistant Professor of Computer Science starting July 1, 2027, for applicants &quot;bridging AI with other areas of Computer Science.&quot; Teaching at both undergraduate and graduate levels is expected. The unusual element is the possible concurrent appointment as a Kempner Institute Investigator for work on natural and artificial intelligence.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Harvard CS is a department inside SEAS, not a standalone school, with a large AI group including Yilun Du on world models and robot control, Kianté Brantley on RL, and Qianqian Wang on visual intelligence, several of them Kempner Investigators. The Kempner runs one of the largest academic GPU clusters. This search reads as an open-topic AI hire with a Kempner-aligned option, not a robotics-hardware hire.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>AI and intelligence research</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts July 1, 2027</dd><dt>Review begins</dt><dd>Nov 15, 2026 (high confidence) — &quot;Review of applications will begin on November 15, 2026 and conclude when the position is filled.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c66" data-row="c66">
+  <div class="cell-days">
+    <div class="days dim">−20</div>
+    
+<span class="fit cold" title="Keyword match 35/100">35</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aprecruit.berkeley.edu/JPF05569" target="_blank" rel="noreferrer" title="Assistant Professor – Intersection of Statistics and CS – Departments of Electrical Engineering &amp; Computer Sciences and Statistics — posting ↗">
+      <span class="row-where" title="UC Berkeley · Electrical Engineering and Computer Sciences — posting ↗"><span class="dept">EECS</span><span class="name">UC Berkeley · Electrical Engineering and Computer Sciences</span><span class="arrow">↗</span></span>
+      <span class="row-title">Intersection of Statistics and CS – Departments of Electrical Engineering &amp; Computer Sciences and Statistics</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Statistics and CS">Statistics and CS</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Nov 10, 2026">Nov 10, 2026</div>
+    <div class="row-date-note" title="Final close, passed 20 days ago">Passed · final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c66" data-more="c66" aria-controls="more-c66" aria-expanded="false" aria-label="Details for Assistant Professor – Intersection of Statistics and CS – Departments of Electrical Engineering &amp; Computer Sciences and Statistics" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c66" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 35</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Joint tenure-track Assistant Professor, 50/50 between EECS and Statistics at UC Berkeley, explicitly aimed at the intersection of statistics and CS in machine learning and AI. Start July 1, 2027; review date Nov 10, 2026; three reference letters. Unusual feature: the dual 50% appointment, with percentages negotiable by mutual agreement.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Statistics sits in the College of Computing, Data Science and Society, and the Berkeley Statistical Machine Learning group spans both departments, with faculty jointly held between Statistics and EECS. Berkeley is also running a separate Statistics-only search this cycle. This posting most likely reflects a deliberate rebuild of the ML/AI theory bridge between the two departments rather than an applications hire.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Statistics and CS</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Nov 10, 2026 (low confidence) — &quot;Assistant Professor – Intersection of Statistics and CS – Departments of Electrical Engineering &amp; Computer Sciences and Statistics (Open until 11/10/26)&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed is-high" id="c35" data-row="c35">
+  <div class="cell-days">
+    <div class="days dim">−29</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/open-rank-faculty-position-in-smart-manufacturing-stanford-university-california-united-states" target="_blank" rel="noreferrer" title="Open Rank Faculty Position in Smart Manufacturing — posting ↗">
+      <span class="row-where" title="Stanford · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Stanford · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Smart Manufacturing</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Smart manufacturing (department chosen during the search); robotics and automation named">Smart manufacturing (department chosen during the search); robotics and automation named</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Nov 1, 2026">Nov 1, 2026</div>
+    <div class="row-date-note" title="Review begins, passed 29 days ago">Passed · review begins</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c35" data-more="c35" aria-controls="more-c35" aria-expanded="false" aria-label="Details for Open Rank Faculty Position in Smart Manufacturing" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c35" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford&#x27;s School of Engineering is running an all-ranks search in Smart Manufacturing, with the home department chosen during the search; robotics and automation are named among relevant areas. Applications opened Oct 2, 2026, with review beginning Nov 1, 2026. The unusual part is that it is a school-level search with no fixed department, so the case must be legible to several departments at once.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>In Mechanical Engineering the nearest home is the Design Group and Center for Design Research, with manufacturing, dexterous manipulation and robotics work under Cutkosky, Okamura, Follmer, Kennedy and Larson, plus the Product Realization Lab for fabrication. A school-level smart manufacturing search most likely reflects an intent to rebuild manufacturing after retirements and bridge it to AI, robotics and materials across ME, MS&amp;E and Materials Science.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Smart manufacturing (department chosen during the search); robotics and automation named</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Nov 1, 2026 (high confidence) — &quot;Review of applications will begin on November 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c62" data-row="c62">
+  <div class="cell-days">
+    <div class="days dim">−30</div>
+    
+<span class="fit cold stale" title="Keyword match 22/100 — brief outdated">22</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apol-recruit.ucsd.edu/JPF04399" target="_blank" rel="noreferrer" title="Assistant, Associate, or Full Professor (Ladder Rank): Artificial Intelligence &amp; Public Policy — posting ↗">
+      <span class="row-where" title="UC San Diego · Halıcıoğlu Data Science Institute — posting ↗"><span class="dept">HDSI</span><span class="name">UC San Diego · Halıcıoğlu Data Science Institute</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant, Associate, or Full Professor (Ladder Rank) – Artificial Intelligence &amp; Public Policy</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="artificial intelligence">artificial intelligence</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Oct 31, 2026">Oct 31, 2026</div>
+    <div class="row-date-note" title="Final close, passed 30 days ago">Passed · final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c62" data-more="c62" aria-controls="more-c62" aria-expanded="false" aria-label="Details for Assistant, Associate, or Full Professor (Ladder Rank): Artificial Intelligence &amp; Public Policy" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c62" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 22</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Open-rank ladder search in Artificial Intelligence and Public Policy, based in the Halıcıoğlu Data Science Institute, the academic unit of UCSD&#x27;s new School of Computing, Information and Data Sciences. Not the ECE department, despite the monitor&#x27;s label. The unusual part: it wants genuine expertise in both a policy domain and a technical one, and explicitly states &quot;this is not a joint appointment, practical data science skills are necessary.&quot; Salary range posted at roughly $146k-$265k.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>HDSI is a standalone data science unit, now the core of SCIDS, sitting alongside CSE and ECE and near the School of Global Policy and Strategy. The posting frames the area around economics, political science, sociology and public policy using AI to study human behavior. UCSD has adjacent strength in AI auditing, fairness and privacy in CSE, plus TILOS for AI systems. This reads as a social-science-facing AI hire, not an engineering or robotics one.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>artificial intelligence</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Oct 31, 2026 (low confidence) — &quot;JPF04399 Assistant, Associate, or Full Professor (Ladder Rank): Artificial Intelligence &amp; Public Policy Most recent review date was Sep 22, 2026 Applications accepted until Oct 31, 2026 Open Dec 19, 2025 – Oct 31, 2026&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c78" data-row="c78">
+  <div class="cell-days">
+    <div class="days dim">−30</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=V&amp;no=c23697f62f19495899893b8520266ef4&amp;GotoPage=1" target="_blank" rel="noreferrer" title="Full-Time Faculty Positions in Mechanical Engineering (Manipulation &amp; Physical AI) — posting ↗">
+      <span class="row-where" title="KAIST · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">KAIST · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Full-Time Faculty Positions in Mechanical Engineering (Manipulation &amp; Physical AI)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Manipulation and Physical AI">Manipulation and Physical AI</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Oct 31, 2026">Oct 31, 2026</div>
+    <div class="row-date-note" title="Application deadline, passed 30 days ago">Passed · application deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c78" data-more="c78" aria-controls="more-c78" aria-expanded="false" aria-label="Details for Full-Time Faculty Positions in Mechanical Engineering (Manipulation &amp; Physical AI)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c78" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Manipulation and Physical AI</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Application deadline</dt><dd>Oct 31, 2026 (high confidence) — &quot;공고기간 : 2026-10-14 ~ 2026-10-31 채용마감&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c82" data-row="c82">
+  <div class="cell-days">
+    <div class="days dim">−30</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://ethz.ch/en/the-eth-zurich/working-teaching-and-research/faculty/faculty-affairs/ausgeschriebene-professuren/ingenieurwissenschaften/aptt-small-scale-engineering.html" target="_blank" rel="noreferrer" title="Assistant Professor (Tenure Track) of Small-scale Engineering* (Department of Mechanical and Process Engineering) — posting ↗">
+      <span class="row-where" title="ETH Zurich · Mechanical and Process Engineering — posting ↗"><span class="dept">MPE</span><span class="name">ETH Zurich · Mechanical and Process Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant Professor (Tenure Track) of Small-scale Engineering* (Department of Mechanical and Process Engineering)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="robotic, mechanical, electrical engineering, computer science, machine learning">robotic, mechanical, electrical engineering, computer science, machine learning</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Oct 31, 2026">Oct 31, 2026</div>
+    <div class="row-date-note" title="Final close, passed 30 days ago">Passed · final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c82" data-more="c82" aria-controls="more-c82" aria-expanded="false" aria-label="Details for Assistant Professor (Tenure Track) of Small-scale Engineering* (Department of Mechanical and Process Engineering)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c82" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>robotic, mechanical, electrical engineering, computer science, machine learning</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Final close</dt><dd>Oct 31, 2026 (high confidence) — &quot;The closing date for applications is 31 October 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row is-passed" id="c3" data-row="c3">
+  <div class="cell-days">
+    <div class="days dim">−46</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.me.gatech.edu/woodruff-school-employment" target="_blank" rel="noreferrer" title="Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="Georgia Tech · Woodruff School of Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Georgia Tech · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Multiple Open Rank Tenured/Tenure-Track Faculty Positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Advanced Manufacturing, Energy, and/or Healthcare">Advanced Manufacturing, Energy, and/or Healthcare</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Oct 15, 2026">Oct 15, 2026</div>
+    <div class="row-date-note" title="Priority deadline, passed 46 days ago">Passed · priority deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c3" data-more="c3" aria-controls="more-c3" aria-expanded="false" aria-label="Details for Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c3" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Open-rank tenured/tenure-track search in Georgia Tech&#x27;s Woodruff School of Mechanical Engineering, with emphasis on advanced manufacturing, energy and/or healthcare. Multiple hires (GT job 303495). Robotics is not named as a target area, though the School&#x27;s health and manufacturing pages feature it. Deadline on file (Oct 15, 2026) comes from an Inside Higher Ed copy, not the GT page.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Woodruff has roughly 100 tenure-track faculty across 13 research area groups, including Manufacturing, Bioengineering, Heat Transfer/Combustion/Energy Systems, Automation/Mechatronics and Acoustics &amp; Dynamics. Infrastructure includes the Advanced Manufacturing Pilot Facility, Petit Institute, Strategic Energy Institute and the Institute for Robotics and Intelligent Machines. The ad reads as a broad cluster hire aligned to Georgia Tech&#x27;s three strategic thrusts.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Advanced Manufacturing, Energy, and/or Healthcare</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Priority deadline</dt><dd>Oct 15, 2026 (low confidence) — &quot;Priority will be given to applications received by October 15, 2026. (Inside Higher Ed copy of the ad, job 3549436. The GT page itself gives no dates.)&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
   
 </section>
 
@@ -406,45 +2529,25 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <section>
   <div class="section-head">
     <h2>Expected next</h2>
-    <span class="note-text">Searches with no posted deadline yet, dated from the previous cycle</span>
+    <span class="note-text">Searches with no posted deadline yet, dated from the previous cycle · each card opens the department's page</span>
   </div>
   <div class="cards">
     
-      <a class="card" href="https://www.berkeley.edu/" target="_blank" rel="noreferrer">
-        <div class="card-window dim">~ Nov 2026</div>
-        <div class="card-inst">UC Berkeley</div>
-        <div class="card-dept">Mechanical Engineering</div>
-        <div class="card-basis">ME robotics faculty search</div>
-      </a>
-    
       <a class="card" href="https://umich.edu/" target="_blank" rel="noreferrer">
-        <div class="card-window dim">~ Dec 2026</div>
+        <div class="card-window clay">~ Dec 2026</div>
         <div class="card-inst">Michigan</div>
         <div class="card-dept">Robotics</div>
         <div class="card-basis">Robotics faculty search</div>
       </a>
     
-      <a class="card" href="https://www.cmu.edu/" target="_blank" rel="noreferrer">
-        <div class="card-window dim">~ Dec 2026</div>
-        <div class="card-inst">CMU</div>
-        <div class="card-dept">Robotics Institute</div>
-        <div class="card-basis">Robotics Institute faculty search</div>
-      </a>
-    
-      <a class="card" href="https://www.stanford.edu/" target="_blank" rel="noreferrer">
-        <div class="card-window dim">~ Jan 2027</div>
-        <div class="card-inst">Stanford</div>
-        <div class="card-dept">Mechanical Engineering</div>
-        <div class="card-basis">ME faculty search</div>
-      </a>
-    
-      <a class="card" href="https://www.mit.edu/" target="_blank" rel="noreferrer">
-        <div class="card-window dim">~ Jan 2027</div>
-        <div class="card-inst">MIT</div>
-        <div class="card-dept">Mechanical Engineering</div>
-        <div class="card-basis">MechE faculty search</div>
-      </a>
-    
+  </div>
+</section>
+
+
+
+<section style="padding-top:30px">
+  <div class="callout">
+    <p>4 postings have not been verified against an official page recently. A deadline is only trustworthy once someone has read the source.</p>
   </div>
 </section>
 
@@ -452,116 +2555,94 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <section>
   <div class="section-head">
-    <h2>Needs checking</h2>
-    <span class="note-text">Not verified against an official page recently. A deadline is only trustworthy once someone has read the source.</span>
+    <h2>Recent changes</h2>
+    <span class="note-text">Detected by the monitor</span>
   </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.bu.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Physical AI Assistant Professor</span>
-          <span class="row-inst">BU · Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">ETH Zurich Mechanical and Process Engineering: posting found on the official page, now on the runway (not verified); now on the runway (not verified); now on the runway (not verified); now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Assistant Professor (Tenure Track) or Professor of Energy Technology* (Department of Mechanical and Process Engineering) (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Unverified · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.bu.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Frontiers of Robotics Assistant Professor</span>
-          <span class="row-inst">BU · Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): posting text changed (6 lines added, 6 removed)</div>
+        <div class="change-kind">Other change · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Unverified · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.gatech.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Woodruff School faculty search</span>
-          <span class="row-inst">Georgia Tech · Woodruff School of Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">Harvard Computer Science: new posting language (6 lines added, 6 removed)</div>
+        <div class="change-kind">New position posted · Tenure-Track Professor in Computer Science (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Unverified · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.stanford.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Aero/Astro faculty search</span>
-          <span class="row-inst">Stanford · Aeronautics and Astronautics</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">29 Nov</div>
+      <div>
+        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): new posting language (5 lines added, 5 removed)</div>
+        <div class="change-kind">New position posted · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Unverified · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.berkeley.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">ME robotics faculty search</span>
-          <span class="row-inst">UC Berkeley · Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">29 Nov</div>
+      <div>
+        <div class="change-title">Harvard Computer Science: new posting language (7 lines added, 9 removed)</div>
+        <div class="change-kind">New position posted · Tenure-Track Professor in Computer Science (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Expected based on prior cycle · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.mit.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">MechE faculty search</span>
-          <span class="row-inst">MIT · Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">26 Nov</div>
+      <div>
+        <div class="change-title">UC San Diego: new posting language (35 lines added, 17 removed)</div>
+        <div class="change-kind">New position posted · Assistant, Associate, or Full Professor (Ladder Rank): Artificial Intelligence &amp; Public Policy (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Expected based on prior cycle · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.stanford.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">ME faculty search</span>
-          <span class="row-inst">Stanford · Mechanical Engineering</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">26 Nov</div>
+      <div>
+        <div class="change-title">UCLA: posting text changed (6 lines added, 6 removed)</div>
+        <div class="change-kind">Other change</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Expected based on prior cycle · never checked</div>
     </div>
   
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://umich.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Robotics faculty search</span>
-          <span class="row-inst">Michigan · Robotics</span>
-        </a>
+    <div class="change-row">
+      <div class="mono dim">26 Nov</div>
+      <div>
+        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): new posting language (7 lines added, 9 removed)</div>
+        <div class="change-kind">New position posted · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
       </div>
-      <div class="row-date-note" style="margin-top:2px">Expected based on prior cycle · never checked</div>
-    </div>
-  
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.cmu.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">Robotics Institute faculty search</span>
-          <span class="row-inst">CMU · Robotics Institute</span>
-        </a>
-      </div>
-      <div class="row-date-note" style="margin-top:2px">Expected based on prior cycle · never checked</div>
-    </div>
-  
-    <div class="runway-row" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
-      <div style="min-width:0">
-        <a class="row-link" href="https://www.washington.edu/" target="_blank" rel="noreferrer">
-          <span class="row-title">ME robotics-related posting</span>
-          <span class="row-inst">UW · Mechanical Engineering</span>
-        </a>
-      </div>
-      <div class="row-date-note" style="margin-top:2px">Unverified · never checked</div>
     </div>
   
 </section>
 
 
-
-
 <footer>Mirrored from the local Faculty monitor. Nothing here can be edited; changes made on the monitoring machine appear on the next publish.</footer>
+
+<script>
+// A row's details open underneath it, as on the dashboard: a click anywhere on
+// the row but its posting link, or on the chevron.
+document.addEventListener("click", function (event) {
+  var row = event.target.closest(".runway-row");
+  if (!row || event.target.closest(".row-link") || event.target.closest(".row-more")) return;
+  event.preventDefault();
+  var more = document.getElementById("more-" + row.dataset.row);
+  var open = more.hidden;
+  more.hidden = !open;
+  row.classList.toggle("is-open", open);
+  var toggle = row.querySelector(".more-toggle");
+  if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+</script>
 
 
 
