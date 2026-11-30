@@ -156,14 +156,6 @@ section { padding: 34px 0 0; }
 .row-title { display: block; font-size: 14px; line-height: 1.4; color: var(--secondary); margin-top: 1px;
              white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tag { font-size: 12px; font-family: var(--mono); letter-spacing: 0.02em; margin-right: 6px; }
-/* The stage on the row's title line, one colour each: filled once you set it,
-   hollow while it is only derived (open the row to set it). */
-.tag.stage { display: inline-block; padding: 1px 6px; border-radius: 4px; line-height: 1.5; vertical-align: 1px; }
-.tag.stage.stage-materials { color: oklch(0.50 0.12 70); background: oklch(0.96 0.035 80); }
-.tag.stage.stage-ready { color: var(--olive); background: oklch(0.955 0.035 130); }
-.tag.stage.stage-submitted { color: oklch(0.46 0.13 255); background: oklch(0.955 0.025 255); }
-.tag.stage.stage-watching { color: var(--dim); background: var(--panel-tint); }
-.tag.stage.derived { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
 .row-field { font-size: 14px; line-height: 1.4; color: var(--secondary); padding-top: 2px;
              display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .row-field.dim { color: var(--dim); }
@@ -236,7 +228,6 @@ html:not(.js) .memo textarea { overflow-y: auto; resize: vertical; }
 .row-more[hidden] { display: none; }
 .row-more > .panel-block, .row-more > div > .panel-block:first-child { margin-top: 10px; }
 .row-more .excerpt { font-size: 15px; line-height: 1.55; color: var(--ink-body); white-space: pre-line; }
-.status-rows { display: flex; flex-direction: column; gap: 8px; }
 
 
 /* ---- recent changes -------------------------------------------------- */
@@ -274,9 +265,8 @@ html:not(.js) .memo textarea { overflow-y: auto; resize: vertical; }
 .brief-section .eyebrow { margin-bottom: 5px; }
 .brief-section p { font-size: 15px; line-height: 1.55; color: var(--ink-body); margin: 0 0 8px; }
 .brief-error { font-size: 14.5px; color: var(--clay); line-height: 1.45; }
-.upload { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; flex-wrap: wrap; }
 
-/* ---- fit badge and conditions ---------------------------------------- */
+/* ---- fit badge ------------------------------------------------------- */
 .fit { display: inline-block; min-width: 30px; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 500;
        padding: 3px 5px; border-radius: 4px; margin-top: 6px; line-height: 1; }
 .fit.hot { background: var(--clay); color: oklch(0.99 0 0); }
@@ -285,48 +275,6 @@ html:not(.js) .memo textarea { overflow-y: auto; resize: vertical; }
 .fit.stale { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .fit.hot.stale { color: var(--clay); }
 .right .fit { margin-top: 7px; }
-.conditions summary { display: flex; gap: 10px; align-items: baseline; cursor: pointer; list-style: none; }
-.conditions summary::-webkit-details-marker { display: none; }
-.conditions summary::before { content: "▸"; font-size: 12px; color: var(--dim); }
-.conditions[open] summary::before { content: "▾"; }
-.conditions form { margin-top: 12px; }
-.conditions textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px;
-                       border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
-textarea.links { width: 100%; font: inherit; font-family: var(--mono); font-size: 14px; line-height: 1.6; padding: 10px 12px;
-                 border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); resize: vertical; }
-.reading { font-size: 14.5px; line-height: 1.5; color: var(--ink-body); }
-
-/* ---- chips and segmented controls ------------------------------------ */
-.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.chips form { display: contents; }
-.chip { font-size: 14px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
-        background: transparent; color: var(--dim); }
-.chip:hover { background: oklch(0.94 0.006 25); }
-.chip.on { background: var(--sel-bg); border-color: oklch(0.80 0.006 25); color: var(--ink-strong); }
-.chip.sm { font-size: 13px; padding: 2px 9px; }
-.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-/* Dividers sit between segments only; the first must not double the container border. */
-.seg button { flex: 1; font-size: 13.5px; padding: 6px 4px; border: 0; border-left: 1px solid var(--line);
-              background: transparent; color: var(--dim); white-space: nowrap; }
-.seg button:first-of-type { border-left: 0; }
-.seg button:hover { background: oklch(0.94 0.006 25); }
-.seg button.on { background: var(--sel-bg); color: var(--ink-strong); font-weight: 500; }
-.seg.tight button { flex: none; padding: 6px 12px; }
-
-/* ---- materials ------------------------------------------------------- */
-.columns { padding: 30px 0 0; display: flex; gap: 44px; flex-wrap: wrap; align-items: flex-start; }
-.col-main { flex: 1 1 400px; min-width: 0; }
-.col-side { flex: 1 1 300px; min-width: 0; }
-.lede { font-size: 15px; color: oklch(0.46 0.008 25); margin: 4px 0 20px; line-height: 1.5; max-width: 52ch; }
-.mat-row { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 25);
-           display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; }
-.mat-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
-.mat-used { font-size: 14px; color: var(--dim); margin-top: 3px; font-family: var(--mono); }
-.pref-group { padding: 16px 0; border-top: 1px solid oklch(0.89 0.006 25); }
-.opt-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--ink-body); }
-.opt-row + .opt-row { margin-top: 10px; }
-.opt-row select { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--line);
-                  border-radius: 6px; background: var(--panel); color: var(--ink); }
 
 /* ---- static mirror --------------------------------------------------- */
 .stamp { color: var(--dim); }
@@ -344,9 +292,15 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   .applied-label { display: inline; }
   .runway-row > .row-more { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); padding-left: 0; }
   .row-where .name, .row-title, .row-date-note { white-space: normal; }
+  /* The mirror's own columns outrank the rule above: on a phone they had kept
+     every cell in one narrow column with the rest of the width empty. */
+  .runway.mirror .runway-row { grid-template-columns: 50px minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .wrap { padding: 0 18px 48px; }
+  header { gap: 10px 18px; }
+  /* The counts and the stamp wrap under the tabs instead of running off the edge. */
+  .scan { margin-left: 0; flex-wrap: wrap; gap: 4px 14px; }
 }
 </style>
 </head>
@@ -359,11 +313,12 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     
     <nav>
       <a href="./" class="on">Deadlines</a>
+      <a href="submitted.html" class="">Submitted (4)</a>
     </nav>
     <span class="note-text">read-only mirror</span>
     <div class="scan">
-      <span>31 open · 4 need checking</span>
-      <span class="stamp">Updated 30 Nov 2026, 10:49 KST</span>
+      <span>42 open · 15 need checking</span>
+      <span class="stamp">Updated 30 Nov 2026, 13:19 KST</span>
     </div>
   
 </header>
@@ -375,66 +330,12 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <section class="runway mirror" id="runway">
   <div class="section-head">
     <h2>Deadline runway</h2>
-    <span class="note-text">Next 90 days · 9 passed since Oct 1</span>
+    <span class="note-text">Next 90 days · 7 passed since Oct 1 · 4 submitted</span>
   </div>
 
   <div class="runway-head">
     <span>Days</span><span>Position</span><span>Field</span><span>Deadline</span><span>Score</span>
   </div>
-
-  
-    
-    
-<div class="runway-row is-high" id="c4" data-row="c4">
-  <div class="cell-days">
-    <div class="days clay">0</div>
-    
-<span class="fit warm stale" title="Keyword match 65/100 — brief outdated">65</span>
-
-  </div>
-
-  <div class="cell-pos">
-    <a class="row-link" href="https://aa.stanford.edu/get-involved/open-faculty-positions" target="_blank" rel="noreferrer" title="2026-27 Aero/Astro Faculty Openings — posting ↗">
-      <span class="row-where" title="Stanford · Aeronautics and Astronautics — posting ↗"><span class="dept">AA</span><span class="name">Stanford · Aeronautics and Astronautics</span><span class="arrow">↗</span></span>
-      <span class="row-title">2026-27 Aero/Astro Faculty Openings</span>
-    </a>
-  </div>
-
-  <div class="cell-field">
-    <div class="row-field" title="Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration">Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</div>
-  </div>
-
-  <div class="cell-date">
-    <div class="row-date ink" title="Nov 30, 2026">Nov 30, 2026</div>
-    <div class="row-date-note" title="Final close">Final close</div>
-    
-  </div>
-
-  <div class="cell-acts">
-    <span class="act on score-high">will submit</span>
-    <a class="act more-toggle" href="#c4" data-more="c4" aria-controls="more-c4" aria-expanded="false" aria-label="Details for 2026-27 Aero/Astro Faculty Openings" title="Details"></a>
-  </div>
-
-  <div class="row-more" id="more-c4" hidden>
-    <div class="panel-block brief">
-      
-        <div class="label">Brief · keyword match 65</div>
-        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford Aero/Astro seeks one tenure-track or tenured faculty member at Assistant, untenured Associate or tenured Associate level, across aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion and space exploration. The framing is a &#x27;renaissance&#x27; of aerospace: zero-emission flight, new autonomy modalities, robotic space exploration. Unusual feature: a single very broad search spanning nearly the whole department, with three staggered dates and no recorded materials list.</p></div>
-        <div class="brief-section"><div class="eyebrow">The school</div><p>The department&#x27;s autonomy side is deep: Pavone&#x27;s Autonomous Systems Lab, the Aerospace Robotics Lab, Schwager&#x27;s Multi-robot Systems Lab, plus Bansal, Kochenderfer and D&#x27;Amico on autonomous systems and controls. Design and propulsion sit with Alonso&#x27;s Aerospace Design Lab, Farhat&#x27;s group, and the APEX planetary exploration lab. A broad search like this usually reflects growth or retirement replacement rather than one narrow gap.</p></div>
-        
-      
-    </div>
-    <div>
-      <div class="panel-block">
-        <div class="label">Considerations</div>
-        <dl class="facts">
-          <dt>Research area</dt><dd>Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Oct 15, 2026 (high confidence) — &quot;In order to receive the best possible consideration, please submit your application by October 15, 2026, when the review of files will begin.&quot;</dd><dt>Full consideration</dt><dd>Oct 31, 2026 (high confidence) — &quot;To receive full consideration, applications must be submitted by October 31, 2026.&quot;</dd><dt>Final close</dt><dd>Nov 30, 2026 (high confidence) — &quot;Our search will remain open until November 30, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
-          
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
 
   
     
@@ -653,7 +554,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   
     
     
-<div class="runway-row" id="c44" data-row="c44">
+<div class="runway-row is-high" id="c44" data-row="c44">
   <div class="cell-days">
     <div class="days clay">1</div>
     
@@ -679,7 +580,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 
   <div class="cell-acts">
-    <span class="act on">interested</span>
+    <span class="act on score-high">will submit</span>
     <a class="act more-toggle" href="#c44" data-more="c44" aria-controls="more-c44" aria-expanded="false" aria-label="Details for Assistant Professor, Computer Science and Engineering (all areas)" title="Details"></a>
   </div>
 
@@ -1079,6 +980,110 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   
     
     
+<div class="runway-row" id="c89" data-row="c89">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.cs.jhu.edu/about/employment-opportunities/" target="_blank" rel="noreferrer" title="Computer Science faculty positions — posting ↗">
+      <span class="row-where" title="JHU · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">JHU · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Computer Science faculty positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Of our search this year include: AI systems AI safety and security AI reasoning and …">Of our search this year include: AI systems AI safety and security AI reasoning and …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c89" data-more="c89" aria-controls="more-c89" aria-expanded="false" aria-label="Details for Computer Science faculty positions" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c89" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Of our search this year include: AI systems AI safety and security AI reasoning and …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (low confidence) — &quot;While candidates who complete their applications by December 1, 2026 will receive full consideration, the department may consider applications submitted after that date.&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c90" data-row="c90">
+  <div class="cell-days">
+    <div class="days clay">1</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://ece.illinois.edu/about/jobs/faculty-tenure-track" target="_blank" rel="noreferrer" title="Faculty (Tenure Track) — posting ↗">
+      <span class="row-where" title="UIUC · Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">UIUC · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty (Tenure Track)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="The design and development of advanced radiofrequency systems and technologies for …">The design and development of advanced radiofrequency systems and technologies for …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 1, 2026">Dec 1, 2026</div>
+    <div class="row-date-note" title="Full consideration">Full consideration</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c90" data-more="c90" aria-controls="more-c90" aria-expanded="false" aria-label="Details for Faculty (Tenure Track)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c90" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>The design and development of advanced radiofrequency systems and technologies for …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Full consideration</dt><dd>Dec 1, 2026 (low confidence) — &quot;Full consideration will be given to applications received by December 1, 2026 .&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
 <div class="runway-row" id="c29" data-row="c29">
   <div class="cell-days">
     <div class="days clay">4</div>
@@ -1123,60 +1128,6 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
         <div class="label">Considerations</div>
         <dl class="facts">
           <dt>Research area</dt><dd>Advanced manufacturing for future semiconductor materials and energy storage systems …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Application deadline</dt><dd>Dec 4, 2026 (high confidence) — &quot;The deadline for submitting applications is December 4, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
-          
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
-
-  
-    
-    
-<div class="runway-row" id="c42" data-row="c42">
-  <div class="cell-days">
-    <div class="days clay">6</div>
-    
-<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
-
-  </div>
-
-  <div class="cell-pos">
-    <a class="row-link" href="https://applications.caltech.edu/jobs/ee" target="_blank" rel="noreferrer" title="Faculty Position in Electrical Engineering — posting ↗">
-      <span class="row-where" title="Caltech · Electrical Engineering — posting ↗"><span class="dept">EE</span><span class="name">Caltech · Electrical Engineering</span><span class="arrow">↗</span></span>
-      <span class="row-title">Faculty Position in Electrical Engineering</span>
-    </a>
-  </div>
-
-  <div class="cell-field">
-    <div class="row-field" title="Information systems, including decision systems, systems for science, distributed systems …">Information systems, including decision systems, systems for science, distributed systems …</div>
-  </div>
-
-  <div class="cell-date">
-    <div class="row-date ink" title="Dec 6, 2026">Dec 6, 2026</div>
-    <div class="row-date-note" title="Application deadline">Application deadline</div>
-    
-  </div>
-
-  <div class="cell-acts">
-    <span class="act on">interested</span>
-    <a class="act more-toggle" href="#c42" data-more="c42" aria-controls="more-c42" aria-expanded="false" aria-label="Details for Faculty Position in Electrical Engineering" title="Details"></a>
-  </div>
-
-  <div class="row-more" id="more-c42" hidden>
-    <div class="panel-block brief">
-      
-        <div class="label">Brief · keyword match 62</div>
-        <div class="brief-section"><div class="eyebrow">The position</div><p>Caltech&#x27;s Division of Engineering and Applied Science is hiring open-rank tenure-track faculty in Electrical Engineering, with preference for assistant professor, across the broad area of information systems: decision systems, systems for science, distributed systems, sensing, signal processing, data science, energy systems, control, robotics, AI and human-in-the-loop systems. Unusually, it explicitly expects collaboration with JPL and named Caltech centers.</p></div>
-        <div class="brief-section"><div class="eyebrow">The school</div><p>Caltech EE is small, foundational and deliberately interdisciplinary, with strong control, learning-for-control and autonomy activity tied to CAST (directed by Aaron Ames) and to Soon-Jo Chung&#x27;s aerospace robotics group, plus the S2I sensing center and the Chen neuroscience institute. The posting most likely reflects a broad, candidate-driven search for one or two exceptional people rather than a narrow slot, with JPL proximity a real draw.</p></div>
-        
-      
-    </div>
-    <div>
-      <div class="panel-block">
-        <div class="label">Considerations</div>
-        <dl class="facts">
-          <dt>Research area</dt><dd>Information systems, including decision systems, systems for science, distributed systems …</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Nov 8, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Application deadline</dt><dd>Dec 6, 2026 (high confidence) — &quot;Applications Due: December 6, 2026&quot;</dd><dt>Full consideration</dt><dd>Dec 6, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
           
         </dl>
       </div>
@@ -1671,6 +1622,58 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   
     
     
+<div class="runway-row" id="c86" data-row="c86">
+  <div class="cell-days">
+    <div class="days clay">15</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/195724" target="_blank" rel="noreferrer" title="Tenure/Tenure-Track Faculty Computer Science — posting ↗">
+      <span class="row-where" title="NYU · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">NYU · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenure/Tenure-Track Faculty Computer Science</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="computer science">computer science</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Dec 15, 2026">Dec 15, 2026</div>
+    <div class="row-date-note" title="Priority deadline">Priority deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c86" data-more="c86" aria-controls="more-c86" aria-expanded="false" aria-label="Details for Tenure/Tenure-Track Faculty Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c86" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>computer science</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Priority deadline</dt><dd>Dec 15, 2026 (low confidence) — &quot;Given by hand with manage.py add on 2026-11-30.&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
 <div class="runway-row is-high" id="c14" data-row="c14">
   <div class="cell-days">
     <div class="days clay">16</div>
@@ -1857,7 +1860,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 
   <div class="cell-acts">
-    <span></span>
+    <span class="act on">interested</span>
     <a class="act more-toggle" href="#c77" data-more="c77" aria-controls="more-c77" aria-expanded="false" aria-label="Details for Full-Time Faculty Positions in Mechanical Engineering" title="Details"></a>
   </div>
 
@@ -1883,7 +1886,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   
     
     
-<div class="runway-row" id="c79" data-row="c79">
+<div class="runway-row is-high" id="c79" data-row="c79">
   <div class="cell-days">
     <div class="days ink">41</div>
     
@@ -1909,7 +1912,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 
   <div class="cell-acts">
-    <span></span>
+    <span class="act on score-high">will submit</span>
     <a class="act more-toggle" href="#c79" data-more="c79" aria-controls="more-c79" aria-expanded="false" aria-label="Details for Assistant Professor (Tenure Track) of Learning for Robotic Systems in Computer Science" title="Details"></a>
   </div>
 
@@ -2031,6 +2034,422 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
         <div class="label">Considerations</div>
         <dl class="facts">
           <dt>Research area</dt><dd>Physical AI and robotics for health: socially assistive robotics, assistive technology, wearable biosensors</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Positions</dt><dd>starts Academic year 2027-28 or 2028-29</dd><dt>Status</dt><dd>Open, checked Nov 17</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c87" data-row="c87">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/195901" target="_blank" rel="noreferrer" title="Tenured/Tenure-Track Faculty, Department of Electrical and Computer Engineering — posting ↗">
+      <span class="row-where" title="NYU · Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">NYU · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Tenured/Tenure-Track Faculty</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Electrical and Computer Engineering">Electrical and Computer Engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c87" data-more="c87" aria-controls="more-c87" aria-expanded="false" aria-label="Details for Tenured/Tenure-Track Faculty, Department of Electrical and Computer Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c87" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Electrical and Computer Engineering</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c88" data-row="c88">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/176977" target="_blank" rel="noreferrer" title="Professor in Robotics / Embodied AI (Open Rank) — posting ↗">
+      <span class="row-where" title="NYU · Mechanical and Aerospace Engineering — posting ↗"><span class="dept">MAE</span><span class="name">NYU · Mechanical and Aerospace Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Robotics / Embodied AI</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Robotics / Embodied AI">Robotics / Embodied AI</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c88" data-more="c88" aria-controls="more-c88" aria-expanded="false" aria-label="Details for Professor in Robotics / Embodied AI (Open Rank)" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c88" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Robotics / Embodied AI</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c91" data-row="c91">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://siebelschool.illinois.edu/about/positions/faculty-positions" target="_blank" rel="noreferrer" title="Siebel School of Computing and Data Science faculty positions — posting ↗">
+      <span class="row-where" title="UIUC · Siebel School of Computing and Data Science — posting ↗"><span class="dept">CDS</span><span class="name">UIUC · Computing and Data Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Siebel School of Computing and Data Science faculty positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field dim">Not stated</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c91" data-more="c91" aria-controls="more-c91" aria-expanded="false" aria-label="Details for Siebel School of Computing and Data Science faculty positions" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c91" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c92" data-row="c92">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/194129" target="_blank" rel="noreferrer" title="Assistant, Associate, Full Professor (Tenured/Tenure-Track) in Computer Science — posting ↗">
+      <span class="row-where" title="UT Austin · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">UT Austin · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Assistant, Associate, Full Professor (Tenured/Tenure-Track)</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="computer science">computer science</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c92" data-more="c92" aria-controls="more-c92" aria-expanded="false" aria-label="Details for Assistant, Associate, Full Professor (Tenured/Tenure-Track) in Computer Science" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c92" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>computer science</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c93" data-row="c93">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="http://apply.interfolio.com/193043" target="_blank" rel="noreferrer" title="Joint Neuroscience/Computer Science Appointment: Open Rank, Tenured/Tenure Track Professor — posting ↗">
+      <span class="row-where" title="UT Austin · Computer Science — posting ↗"><span class="dept">CS</span><span class="name">UT Austin · Computer Science</span><span class="arrow">↗</span></span>
+      <span class="row-title">Joint Neuroscience/Computer Science Appointment</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="computer science">computer science</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c93" data-more="c93" aria-controls="more-c93" aria-expanded="false" aria-label="Details for Joint Neuroscience/Computer Science Appointment: Open Rank, Tenured/Tenure Track Professor" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c93" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>computer science</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c95" data-row="c95">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.ece.utexas.edu/people/faculty/openings" target="_blank" rel="noreferrer" title="Chandra Family Department of Electrical and Computer Engineering faculty positions — posting ↗">
+      <span class="row-where" title="UT Austin · Chandra Family Department of Electrical and Computer Engineering — posting ↗"><span class="dept">ECE</span><span class="name">UT Austin · Electrical and Computer Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Chandra Family Department of Electrical and Computer Engineering faculty positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="All areas of electrical and computer engineering will be considered for tenure-track …">All areas of electrical and computer engineering will be considered for tenure-track …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    <div class="row-date-note row-date-start" title="When the appointment begins, as the ad says">Starts Fall 2027</div>
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c95" data-more="c95" aria-controls="more-c95" aria-expanded="false" aria-label="Details for Chandra Family Department of Electrical and Computer Engineering faculty positions" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c95" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>All areas of electrical and computer engineering will be considered for tenure-track …</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Positions</dt><dd>starts Fall 2027</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c96" data-row="c96">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://jobs.chronicle.com/job/38069239/faculty-search-in-ai-for-scientific-discovery-in-mechanical-engineering/" target="_blank" rel="noreferrer" title="Faculty Search in AI for Scientific Discovery in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="JHU · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">JHU · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">AI for Scientific Discovery in Mechanical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="mechanics of materials, fluid mechanics and thermal processes, biomechanics and mechanical engineering in biology and medicine, robotics and control, energy and the environment, nano/microscale science and engineering, space engineering">mechanics of materials, fluid mechanics and thermal processes, biomechanics and mechanical engineering in biology and medicine, robotics and control, energy and the environment, nano/microscale science and engineering, space engineering</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c96" data-more="c96" aria-controls="more-c96" aria-expanded="false" aria-label="Details for Faculty Search in AI for Scientific Discovery in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c96" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>mechanics of materials, fluid mechanics and thermal processes, biomechanics and mechanical engineering in biology and medicine, robotics and control, energy and the environment, nano/microscale science and engineering, space engineering</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+    
+<div class="runway-row" id="c97" data-row="c97">
+  <div class="cell-days">
+    <div class="days dim">—</div>
+    
+
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://apply.interfolio.com/193406" target="_blank" rel="noreferrer" title="Multiple Faculty Positions in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="UT Austin · Walker Department of Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">UT Austin · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Multiple Faculty Positions in Mechanical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Nuclear Engineering, Robotics &amp; Physical AI, and Advanced Manufacturing">Nuclear Engineering, Robotics &amp; Physical AI, and Advanced Manufacturing</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="None found">None found</div>
+    <div class="row-date-note" title="No closing date found on the source">No closing date found</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span></span>
+    <a class="act more-toggle" href="#c97" data-more="c97" aria-controls="more-c97" aria-expanded="false" aria-label="Details for Multiple Faculty Positions in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c97" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief</div>
+        <p class="note-text">No summary of this posting yet.</p>
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Nuclear Engineering, Robotics &amp; Physical AI, and Advanced Manufacturing</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Status</dt><dd>Open, never checked</dd>
           
         </dl>
       </div>
@@ -2259,60 +2678,6 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   
     
     
-<div class="runway-row is-passed is-high" id="c35" data-row="c35">
-  <div class="cell-days">
-    <div class="days dim">−29</div>
-    
-<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
-
-  </div>
-
-  <div class="cell-pos">
-    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/open-rank-faculty-position-in-smart-manufacturing-stanford-university-california-united-states" target="_blank" rel="noreferrer" title="Open Rank Faculty Position in Smart Manufacturing — posting ↗">
-      <span class="row-where" title="Stanford · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Stanford · Mechanical Engineering</span><span class="arrow">↗</span></span>
-      <span class="row-title">Smart Manufacturing</span>
-    </a>
-  </div>
-
-  <div class="cell-field">
-    <div class="row-field" title="Smart manufacturing (department chosen during the search); robotics and automation named">Smart manufacturing (department chosen during the search); robotics and automation named</div>
-  </div>
-
-  <div class="cell-date">
-    <div class="row-date state-draft" title="Nov 1, 2026">Nov 1, 2026</div>
-    <div class="row-date-note" title="Review begins, passed 29 days ago">Passed · review begins</div>
-    
-  </div>
-
-  <div class="cell-acts">
-    <span class="act on score-high">will submit</span>
-    <a class="act more-toggle" href="#c35" data-more="c35" aria-controls="more-c35" aria-expanded="false" aria-label="Details for Open Rank Faculty Position in Smart Manufacturing" title="Details"></a>
-  </div>
-
-  <div class="row-more" id="more-c35" hidden>
-    <div class="panel-block brief">
-      
-        <div class="label">Brief · keyword match 68</div>
-        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford&#x27;s School of Engineering is running an all-ranks search in Smart Manufacturing, with the home department chosen during the search; robotics and automation are named among relevant areas. Applications opened Oct 2, 2026, with review beginning Nov 1, 2026. The unusual part is that it is a school-level search with no fixed department, so the case must be legible to several departments at once.</p></div>
-        <div class="brief-section"><div class="eyebrow">The school</div><p>In Mechanical Engineering the nearest home is the Design Group and Center for Design Research, with manufacturing, dexterous manipulation and robotics work under Cutkosky, Okamura, Follmer, Kennedy and Larson, plus the Product Realization Lab for fabrication. A school-level smart manufacturing search most likely reflects an intent to rebuild manufacturing after retirements and bridge it to AI, robotics and materials across ME, MS&amp;E and Materials Science.</p></div>
-        
-      
-    </div>
-    <div>
-      <div class="panel-block">
-        <div class="label">Considerations</div>
-        <dl class="facts">
-          <dt>Research area</dt><dd>Smart manufacturing (department chosen during the search); robotics and automation named</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Nov 1, 2026 (high confidence) — &quot;Review of applications will begin on November 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
-          
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
-
-  
-    
-    
 <div class="runway-row is-passed" id="c62" data-row="c62">
   <div class="cell-days">
     <div class="days dim">−30</div>
@@ -2469,60 +2834,6 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 </div>
 
   
-    
-    
-<div class="runway-row is-passed" id="c3" data-row="c3">
-  <div class="cell-days">
-    <div class="days dim">−46</div>
-    
-<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
-
-  </div>
-
-  <div class="cell-pos">
-    <a class="row-link" href="https://www.me.gatech.edu/woodruff-school-employment" target="_blank" rel="noreferrer" title="Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering — posting ↗">
-      <span class="row-where" title="Georgia Tech · Woodruff School of Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Georgia Tech · Mechanical Engineering</span><span class="arrow">↗</span></span>
-      <span class="row-title">Multiple Open Rank Tenured/Tenure-Track Faculty Positions</span>
-    </a>
-  </div>
-
-  <div class="cell-field">
-    <div class="row-field" title="Advanced Manufacturing, Energy, and/or Healthcare">Advanced Manufacturing, Energy, and/or Healthcare</div>
-  </div>
-
-  <div class="cell-date">
-    <div class="row-date state-draft" title="Oct 15, 2026">Oct 15, 2026</div>
-    <div class="row-date-note" title="Priority deadline, passed 46 days ago">Passed · priority deadline</div>
-    
-  </div>
-
-  <div class="cell-acts">
-    <span class="act on">interested</span>
-    <a class="act more-toggle" href="#c3" data-more="c3" aria-controls="more-c3" aria-expanded="false" aria-label="Details for Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering" title="Details"></a>
-  </div>
-
-  <div class="row-more" id="more-c3" hidden>
-    <div class="panel-block brief">
-      
-        <div class="label">Brief · keyword match 62</div>
-        <div class="brief-section"><div class="eyebrow">The position</div><p>Open-rank tenured/tenure-track search in Georgia Tech&#x27;s Woodruff School of Mechanical Engineering, with emphasis on advanced manufacturing, energy and/or healthcare. Multiple hires (GT job 303495). Robotics is not named as a target area, though the School&#x27;s health and manufacturing pages feature it. Deadline on file (Oct 15, 2026) comes from an Inside Higher Ed copy, not the GT page.</p></div>
-        <div class="brief-section"><div class="eyebrow">The school</div><p>Woodruff has roughly 100 tenure-track faculty across 13 research area groups, including Manufacturing, Bioengineering, Heat Transfer/Combustion/Energy Systems, Automation/Mechatronics and Acoustics &amp; Dynamics. Infrastructure includes the Advanced Manufacturing Pilot Facility, Petit Institute, Strategic Energy Institute and the Institute for Robotics and Intelligent Machines. The ad reads as a broad cluster hire aligned to Georgia Tech&#x27;s three strategic thrusts.</p></div>
-        
-      
-    </div>
-    <div>
-      <div class="panel-block">
-        <div class="label">Considerations</div>
-        <dl class="facts">
-          <dt>Research area</dt><dd>Advanced Manufacturing, Energy, and/or Healthcare</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Priority deadline</dt><dd>Oct 15, 2026 (low confidence) — &quot;Priority will be given to applications received by October 15, 2026. (Inside Higher Ed copy of the ad, job 3549436. The GT page itself gives no dates.)&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
-          
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
-
-  
 </section>
 
 
@@ -2547,7 +2858,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <section style="padding-top:30px">
   <div class="callout">
-    <p>4 postings have not been verified against an official page recently. A deadline is only trustworthy once someone has read the source.</p>
+    <p>15 postings have not been verified against an official page recently. A deadline is only trustworthy once someone has read the source.</p>
   </div>
 </section>
 
@@ -2562,68 +2873,69 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="change-row">
       <div class="mono dim">30 Nov</div>
       <div>
+        <div class="change-title">UT Austin Walker Department of Mechanical Engineering: posting found on the official page, now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Multiple Faculty Positions in Mechanical Engineering (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">UT Austin Chandra Family Department of Electrical and Computer Engineering: posting found on the official page, now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Chandra Family Department of Electrical and Computer Engineering faculty positions (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">UT Austin Computer Science: posting found on the official page, now on the runway (not verified); now on the runway (not verified); now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Assistant, Associate, Full Professor (Tenured/Tenure-Track) in Computer Science (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">UIUC Siebel School of Computing and Data Science: posting found on the official page, now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Siebel School of Computing and Data Science faculty positions (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">UIUC Electrical and Computer Engineering: posting found on the official page, now on the runway, full consideration Dec 1, 2026 (not verified)</div>
+        <div class="change-kind">New position posted · Faculty (Tenure Track) (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">JHU Computer Science: posting found on the official page, now on the runway, full consideration Dec 1, 2026 (not verified)</div>
+        <div class="change-kind">New position posted · Computer Science faculty positions (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
+        <div class="change-title">NYU Computer Science: posting found on the official page, now on the runway (not verified); now on the runway (not verified); now on the runway (not verified)</div>
+        <div class="change-kind">New position posted · Tenure/Tenure-Track Faculty Computer Science (2026-2027)</div>
+      </div>
+    </div>
+  
+    <div class="change-row">
+      <div class="mono dim">30 Nov</div>
+      <div>
         <div class="change-title">ETH Zurich Mechanical and Process Engineering: posting found on the official page, now on the runway (not verified); now on the runway (not verified); now on the runway (not verified); now on the runway (not verified)</div>
         <div class="change-kind">New position posted · Assistant Professor (Tenure Track) or Professor of Energy Technology* (Department of Mechanical and Process Engineering) (2026-2027)</div>
       </div>
     </div>
   
-    <div class="change-row">
-      <div class="mono dim">30 Nov</div>
-      <div>
-        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): posting text changed (6 lines added, 6 removed)</div>
-        <div class="change-kind">Other change · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">30 Nov</div>
-      <div>
-        <div class="change-title">Harvard Computer Science: new posting language (6 lines added, 6 removed)</div>
-        <div class="change-kind">New position posted · Tenure-Track Professor in Computer Science (2026-2027)</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">29 Nov</div>
-      <div>
-        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): new posting language (5 lines added, 5 removed)</div>
-        <div class="change-kind">New position posted · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">29 Nov</div>
-      <div>
-        <div class="change-title">Harvard Computer Science: new posting language (7 lines added, 9 removed)</div>
-        <div class="change-kind">New position posted · Tenure-Track Professor in Computer Science (2026-2027)</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">26 Nov</div>
-      <div>
-        <div class="change-title">UC San Diego: new posting language (35 lines added, 17 removed)</div>
-        <div class="change-kind">New position posted · Assistant, Associate, or Full Professor (Ladder Rank): Artificial Intelligence &amp; Public Policy (2026-2027)</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">26 Nov</div>
-      <div>
-        <div class="change-title">UCLA: posting text changed (6 lines added, 6 removed)</div>
-        <div class="change-kind">Other change</div>
-      </div>
-    </div>
-  
-    <div class="change-row">
-      <div class="mono dim">26 Nov</div>
-      <div>
-        <div class="change-title">Northeastern Communication Sciences and Disorders (Bouvé): new posting language (7 lines added, 9 removed)</div>
-        <div class="change-kind">New position posted · Open Rank Professor, Physical AI, Robotics and Autonomous Systems (2026-2027)</div>
-      </div>
-    </div>
-  
 </section>
+
 
 
 <footer>Mirrored from the local Faculty monitor. Nothing here can be edited; changes made on the monitoring machine appear on the next publish.</footer>
@@ -2643,6 +2955,7 @@ document.addEventListener("click", function (event) {
   if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
 </script>
+
 
 
 

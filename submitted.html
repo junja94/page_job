@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Submitted · Faculty monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ---- tokens ----------------------------------------------------------
+   Two accents, hue varied: clay (a red since Oct 2026) carries urgency and the
+   brand, olive carries readiness. Neutrals lean faintly warm toward the red. */
+:root {
+  --page: oklch(0.985 0.004 25);
+  --panel: oklch(0.995 0.003 25);
+  --panel-tint: oklch(0.965 0.005 25);
+  --row-selected: oklch(0.955 0.005 25);
+  --review-tint: oklch(0.977 0.011 25);
+  --ink: oklch(0.28 0.010 265);
+  --ink-strong: oklch(0.24 0.010 265);
+  --ink-body: oklch(0.30 0.010 265);
+  --secondary: oklch(0.44 0.008 25);
+  --dim: oklch(0.52 0.008 25);
+  --line: oklch(0.86 0.006 25);
+  --line-heavy: oklch(0.84 0.006 25);
+  --line-light: oklch(0.91 0.006 25);
+  --track: oklch(0.90 0.006 25);
+  --sel-bg: oklch(0.91 0.006 25);
+  --box-empty: oklch(0.74 0.006 25);
+  --clay: oklch(0.52 0.18 25);
+  --clay-link: oklch(0.55 0.17 25);
+  --clay-dim: oklch(0.58 0.15 25);
+  --olive: oklch(0.48 0.11 130);
+  --sans: "Instrument Sans", -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink-strong); font-family: var(--sans); font-size: 16px;
+       border-top: 5px solid var(--clay); }
+::selection { background: oklch(0.55 0.17 25 / 0.18); }
+h1, h2, p { margin: 0; }
+a { color: var(--clay-link); text-decoration: none; }
+a:hover { color: oklch(0.45 0.16 25); text-decoration: underline; text-underline-offset: 3px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px 64px; }
+.mono { font-family: var(--mono); }
+.dim { color: var(--dim); }
+.clay { color: var(--clay); }
+.ink { color: var(--ink); }
+.olive { color: var(--olive); }
+
+.eyebrow { font-size: 13px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.eyebrow.accent { color: oklch(0.53 0.17 25); }
+h2 { font-size: 17.5px; font-weight: 600; letter-spacing: -0.01em; }
+.note-text { font-size: 14px; color: var(--dim); }
+.empty { font-size: 15px; color: var(--dim); padding: 18px 0; }
+
+/* ---- buttons --------------------------------------------------------- */
+button { font: inherit; cursor: pointer; }
+.btn { font-size: 14px; padding: 5px 12px; border: 1px solid oklch(0.80 0.006 25); border-radius: 6px;
+       background: transparent; color: var(--ink); }
+.btn:hover { background: oklch(0.94 0.006 25); text-decoration: none; color: var(--ink); }
+.plain { font-size: 14px; padding: 0; border: 0; background: transparent; color: var(--dim); }
+.plain:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.accent-link { font-size: 14px; padding: 0; border: 0; background: transparent; color: var(--clay-link); }
+.accent-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* A pill that stays pressed: the runway's Hidden toggle. */
+.toggle { font-size: 13.5px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+          color: var(--secondary); background: transparent; }
+.toggle:hover { text-decoration: none; color: var(--ink-strong); background: var(--panel-tint); }
+.toggle[aria-pressed="true"] { background: var(--sel-bg); border-color: oklch(0.80 0.006 25); color: var(--ink-strong); }
+
+/* ---- header ---------------------------------------------------------- */
+header { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap;
+         padding: 26px 0 18px; border-bottom: 1px solid var(--line); }
+.brand { font-size: 18.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--clay); }
+nav { display: flex; gap: 4px; align-items: center; }
+nav a { font-size: 15px; padding: 5px 11px; border-radius: 6px; color: var(--dim); }
+nav a:hover { color: var(--ink); text-decoration: none; background: var(--panel-tint); }
+nav a.on { background: oklch(0.94 0.035 25); color: var(--clay); }
+.scan { margin-left: auto; display: flex; align-items: center; gap: 14px;
+        font-size: 14px; color: var(--dim); font-family: var(--mono); }
+
+.notice { margin-top: 18px; padding: 12px 16px; border-radius: 8px; background: oklch(0.95 0.03 25);
+          color: var(--ink-body); font-size: 15px; line-height: 1.5; }
+
+
+/* ---- states of a deadline and its date ------------------------------- */
+.state-none { color: var(--dim); }
+.state-draft { color: var(--clay-dim); }
+.state-ready { color: var(--olive); }
+
+/* ---- sections -------------------------------------------------------- */
+section { padding: 34px 0 0; }
+.section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.head-tools { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
+
+/* ---- deadline runway -------------------------------------------------
+   Two lines a row. Seven columns: days, position (who is hiring, then the
+   ad's title), field, deadline, memo, score, applied. Long text is cut with an ellipsis and shown whole on hover, so a
+   row never grows past its two lines, except for the memo, which shows whole
+   and makes its row taller when it runs long. */
+.runway-head, .runway-row {
+  display: grid; gap: 0 18px; align-items: start;
+  grid-template-columns: 50px minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.25fr) 178px 66px;
+}
+.runway-head .head-applied { text-align: center; }
+/* The public mirror's rows: the same columns less Memo and Applied. */
+.runway.mirror .runway-head, .runway.mirror .runway-row {
+  grid-template-columns: 50px minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.85fr) 128px;
+}
+.runway-head { padding: 16px 0 8px; border-bottom: 1px solid var(--line-heavy);
+               font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 25); }
+.runway-row { padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line-light); border-radius: 4px; }
+.runway-row:hover { background: var(--panel-tint); }
+.runway-row.is-open { background: var(--row-selected); }
+/* A posting still to review is tinted, quietly; its track button says the rest. */
+.runway-row.to-review { background: var(--review-tint); }
+.runway-row.to-review:hover, .runway-row.to-review.is-open { background: oklch(0.965 0.016 25); }
+/* A row you hid: out of sight until the Hidden toggle, then dimmed in its place.
+   (display: grid above would otherwise override the hidden attribute.) */
+.runway-row[hidden] { display: none; }
+.runway.show-hidden .runway-row.is-hidden[hidden] { display: grid; }
+.runway-row.is-hidden > :not(.row-more) { opacity: 0.5; }
+.runway-row.is-hidden:hover > :not(.row-more) { opacity: 0.85; }
+/* A row whose deadline passed this season: listed last, dimmed, under its divider. */
+.runway-row.is-passed > :not(.row-more) { opacity: 0.6; }
+.runway-row.is-passed:hover > :not(.row-more), .runway-row.is-passed.is-open > :not(.row-more) { opacity: 0.9; }
+.runway-divider { padding: 18px 0 6px; border-bottom: 1px solid var(--line-heavy);
+                  font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.55 0.008 25); }
+.runway-divider[hidden] { display: none; }
+.runway.show-hidden .runway-divider[hidden] { display: block; }
+/* A row you scored will submit carries a clay edge. */
+.runway-row.is-high { box-shadow: inset 3px 0 0 var(--clay-link); }
+/* Both tags are in the markup; the row's state picks one, with or without a reload. */
+.tag-hidden { display: none; }
+.runway-row.is-hidden .tag-hidden { display: inline; }
+.runway-row.is-hidden .tag-live { display: none; }
+
+.cell-days .days { font-family: var(--mono); font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.cell-days .fit { margin-top: 3px; }
+.row-link { display: block; min-width: 0; text-decoration: none; }
+.row-link:hover { text-decoration: none; }
+.row-link:hover .row-where { color: oklch(0.45 0.16 25); text-decoration: underline; text-underline-offset: 3px; }
+.row-where { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 15.5px; font-weight: 600;
+             letter-spacing: -0.01em; line-height: 1.4; color: var(--ink-strong); }
+.row-where .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-where .arrow { flex: none; font-weight: 400; font-size: 12.5px; color: var(--clay-link); }
+/* The department, unmistakable at a glance: its short label leads the row. */
+.row-where .dept { flex: none; align-self: center; font-family: var(--mono); font-size: 12px; font-weight: 600;
+                   letter-spacing: 0.03em; line-height: 1.6; padding: 0 6px; border-radius: 4px;
+                   color: oklch(0.985 0 0); background: var(--ink); }
+.row-title { display: block; font-size: 14px; line-height: 1.4; color: var(--secondary); margin-top: 1px;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { font-size: 12px; font-family: var(--mono); letter-spacing: 0.02em; margin-right: 6px; }
+.row-field { font-size: 14px; line-height: 1.4; color: var(--secondary); padding-top: 2px;
+             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row-field.dim { color: var(--dim); }
+.row-date { font-size: 14.5px; font-family: var(--mono); line-height: 1.4; padding-top: 2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-date-note { font-size: 13.5px; color: var(--dim); line-height: 1.4; margin-top: 1px;
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-date-start { font-size: 12.5px; }
+/* The score: three buttons on two lines (will submit and interested, then no
+   good fit beside the details chevron), the one you chose filled in. */
+.cell-acts { display: grid; grid-template-columns: auto auto; justify-content: end; align-items: center;
+             gap: 5px 6px; padding-top: 2px; }
+.cell-acts form { display: contents; }
+.act { font-size: 13px; line-height: 1.3; padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px;
+       background: var(--panel); color: var(--secondary); white-space: nowrap; }
+.act:hover { color: var(--ink-strong); border-color: oklch(0.76 0.008 25); }
+.act.accent { color: var(--clay-link); border-color: oklch(0.80 0.08 25); }
+.act.accent:hover { background: oklch(0.95 0.03 25); color: oklch(0.45 0.16 25); }
+.act.on { background: var(--sel-bg); border-color: oklch(0.78 0.006 25); color: var(--ink-strong); }
+.act.on.score-high { background: oklch(0.93 0.05 25); border-color: oklch(0.72 0.12 25); color: oklch(0.42 0.16 25);
+                     font-weight: 600; }
+.score.busy .act { opacity: 0.6; pointer-events: none; }
+/* Applied: a box, ticked in blue, with the day under it. */
+.cell-applied { display: flex; flex-direction: column; align-items: center; padding-top: 2px; }
+.cell-applied form { display: contents; }
+.applied { display: inline-flex; align-items: center; gap: 8px; padding: 2px; border: 0; background: none;
+           font: inherit; cursor: pointer; }
+.applied-box { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid oklch(0.78 0.006 25);
+               border-radius: 5px; background: var(--panel); color: transparent; font-size: 14px; font-weight: 700;
+               line-height: 1; }
+.applied:hover .applied-box { border-color: oklch(0.55 0.11 255); color: oklch(0.80 0.05 255); }
+.applied.on .applied-box { background: oklch(0.46 0.13 255); border-color: oklch(0.46 0.13 255); color: oklch(0.99 0 0); }
+.applied.on:hover .applied-box { background: oklch(0.54 0.12 255); color: oklch(0.99 0 0); }
+.applied-label { display: none; font-size: 13.5px; color: var(--secondary); }
+.applied-date { margin-top: 3px; font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--dim);
+                white-space: nowrap; }
+form.busy .applied { opacity: 0.6; pointer-events: none; }
+.sort { display: inline-flex; gap: 6px; align-items: baseline; }
+.sort-label { font-size: 13px; color: var(--dim); }
+.more-toggle { padding: 3px 7px; color: var(--dim); text-decoration: none; }
+.more-toggle:hover { text-decoration: none; }
+.more-toggle::before { content: "▾"; font-size: 12px; }
+.more-toggle[aria-expanded="true"]::before { content: "▴"; }
+
+/* The memo: quiet until it is used, and shown whole. Empty, it is one line;
+   with text, as many lines as the text takes (the textarea's rows for its
+   lines, the script for the exact height), so a long memo makes its row
+   taller rather than being cut. The box around the textarea carries the
+   border and padding. The save state rides the top edge so the row keeps its
+   height. */
+.memo { position: relative; }
+.memo-box { padding: 4px 8px; border: 1px solid var(--line-light); border-radius: 6px; }
+.memo-box:hover { border-color: var(--line); }
+.memo-box:focus-within { outline: 2px solid var(--clay-dim); outline-offset: -1px; border-color: transparent; background: var(--panel); }
+.memo textarea { display: block; width: 100%; font: inherit; font-size: 14px; line-height: 1.4; padding: 0; border: 0;
+                 background: transparent; color: var(--ink); resize: none; outline: none; overflow: hidden; }
+.memo textarea::placeholder { color: var(--box-empty); }
+/* Without the page's script a box is as tall as its rows attribute, an estimate: the rest can scroll. */
+html:not(.js) .memo textarea { overflow-y: auto; resize: vertical; }
+.memo-state { position: absolute; right: 6px; top: -8px; max-width: calc(100% - 12px); padding: 0 5px; font-size: 12px;
+              font-family: var(--mono); color: var(--dim); background: var(--page); border-radius: 3px; pointer-events: none;
+              white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.memo-state:empty { display: none; }
+.memo-save { font-size: 13px; font-family: var(--mono); margin-top: 3px; }
+.js .memo-save { display: none; }
+
+/* A row's details, opened below it across the whole row. */
+.row-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 36px;
+            padding: 4px 0 8px 68px; overflow-wrap: anywhere; }
+.row-more[hidden] { display: none; }
+.row-more > .panel-block, .row-more > div > .panel-block:first-child { margin-top: 10px; }
+.row-more .excerpt { font-size: 15px; line-height: 1.55; color: var(--ink-body); white-space: pre-line; }
+
+
+/* ---- recent changes -------------------------------------------------- */
+.change-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 0 18px; padding: 12px 0;
+              border-bottom: 1px solid var(--line-light); font-size: 14px; }
+.change-row .mono { font-size: 13.5px; padding-top: 2px; }
+.change-title { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-strong); }
+.change-kind { color: var(--secondary); margin-top: 2px; }
+
+/* ---- forecast cards -------------------------------------------------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; margin-top: 14px; }
+/* Each card draws its own top rule, so an incomplete last row leaves no slab. */
+.card { display: block; padding: 18px 0; border-top: 1px solid var(--line); min-width: 0; color: inherit; text-decoration: none; }
+.card:hover { text-decoration: none; color: inherit; background: var(--panel-tint); }
+.card-window { font-size: 14px; font-family: var(--mono); margin-bottom: 9px; }
+.card-inst { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.card-dept { font-size: 15px; color: var(--secondary); margin-top: 2px; }
+.card-basis { font-size: 14px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
+
+/* ---- callout --------------------------------------------------------- */
+.callout { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-tint);
+           padding: 16px 18px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.callout p { font-size: 15px; color: oklch(0.32 0.010 265); line-height: 1.5; flex: 1; min-width: 240px; }
+
+
+/* ---- detail blocks (row details, the mirror's folded rows) ----------- */
+.panel-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-light); }
+.panel-block .label { font-size: 14px; font-weight: 600; color: var(--ink-body); margin-bottom: 10px; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; font-size: 14.5px; line-height: 1.45; }
+.facts dt { color: var(--dim); font-family: var(--mono); font-size: 13px; padding-top: 2px; }
+.facts dd { margin: 0; color: var(--ink-body); overflow-wrap: anywhere; }
+
+/* ---- brief ----------------------------------------------------------- */
+.brief-section { margin-top: 14px; }
+.brief-section .eyebrow { margin-bottom: 5px; }
+.brief-section p { font-size: 15px; line-height: 1.55; color: var(--ink-body); margin: 0 0 8px; }
+.brief-error { font-size: 14.5px; color: var(--clay); line-height: 1.45; }
+
+/* ---- fit badge ------------------------------------------------------- */
+.fit { display: inline-block; min-width: 30px; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 500;
+       padding: 3px 5px; border-radius: 4px; margin-top: 6px; line-height: 1; }
+.fit.hot { background: var(--clay); color: oklch(0.99 0 0); }
+.fit.warm { background: var(--sel-bg); color: var(--ink-strong); }
+.fit.cold { background: var(--panel-tint); color: var(--dim); }
+.fit.stale { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.fit.hot.stale { color: var(--clay); }
+.right .fit { margin-top: 7px; }
+
+/* ---- static mirror --------------------------------------------------- */
+.stamp { color: var(--dim); }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); line-height: 1.5; }
+
+/* ---- narrow viewports ------------------------------------------------ */
+@media (max-width: 960px) {
+  .runway-head { display: none; }
+  /* The days stay in the margin; every other cell stacks beside them. */
+  .runway-row { grid-template-columns: 50px minmax(0, 1fr); gap: 6px 14px; }
+  .runway-row > * { grid-column: 2; }
+  .runway-row > .cell-days { grid-column: 1; }
+  .runway-row > .cell-acts { justify-content: start; }
+  .runway-row > .cell-applied { flex-direction: row; align-items: baseline; gap: 10px; }
+  .applied-label { display: inline; }
+  .runway-row > .row-more { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .row-where .name, .row-title, .row-date-note { white-space: normal; }
+  /* The mirror's own columns outrank the rule above: on a phone they had kept
+     every cell in one narrow column with the rest of the width empty. */
+  .runway.mirror .runway-row { grid-template-columns: 50px minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px 48px; }
+  header { gap: 10px 18px; }
+  /* The counts and the stamp wrap under the tabs instead of running off the edge. */
+  .scan { margin-left: 0; flex-wrap: wrap; gap: 4px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Faculty monitor</div>
+  
+    
+    <nav>
+      <a href="./" class="">Deadlines</a>
+      <a href="submitted.html" class="on">Submitted (4)</a>
+    </nav>
+    <span class="note-text">read-only mirror</span>
+    <div class="scan">
+      <span>42 open · 15 need checking</span>
+      <span class="stamp">Updated 30 Nov 2026, 13:19 KST</span>
+    </div>
+  
+</header>
+
+
+
+
+
+<section class="runway mirror" id="runway">
+  <div class="section-head">
+    <h2>Submitted</h2>
+    <span class="note-text">4 applications marked Submitted · off the Deadline runway</span>
+  </div>
+
+  <div class="runway-head">
+    <span>Days</span><span>Position</span><span>Field</span><span>Deadline</span><span>Score</span>
+  </div>
+
+  
+    
+<div class="runway-row is-high" id="c4" data-row="c4">
+  <div class="cell-days">
+    <div class="days clay">0</div>
+    
+<span class="fit warm stale" title="Keyword match 65/100 — brief outdated">65</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://aa.stanford.edu/get-involved/open-faculty-positions" target="_blank" rel="noreferrer" title="2026-27 Aero/Astro Faculty Openings — posting ↗">
+      <span class="row-where" title="Stanford · Aeronautics and Astronautics — posting ↗"><span class="dept">AA</span><span class="name">Stanford · Aeronautics and Astronautics</span><span class="arrow">↗</span></span>
+      <span class="row-title">2026-27 Aero/Astro Faculty Openings</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration">Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Nov 30, 2026">Nov 30, 2026</div>
+    <div class="row-date-note" title="Final close">Final close</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c4" data-more="c4" aria-controls="more-c4" aria-expanded="false" aria-label="Details for 2026-27 Aero/Astro Faculty Openings" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c4" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 65</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford Aero/Astro seeks one tenure-track or tenured faculty member at Assistant, untenured Associate or tenured Associate level, across aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion and space exploration. The framing is a &#x27;renaissance&#x27; of aerospace: zero-emission flight, new autonomy modalities, robotic space exploration. Unusual feature: a single very broad search spanning nearly the whole department, with three staggered dates and no recorded materials list.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>The department&#x27;s autonomy side is deep: Pavone&#x27;s Autonomous Systems Lab, the Aerospace Robotics Lab, Schwager&#x27;s Multi-robot Systems Lab, plus Bansal, Kochenderfer and D&#x27;Amico on autonomous systems and controls. Design and propulsion sit with Alonso&#x27;s Aerospace Design Lab, Farhat&#x27;s group, and the APEX planetary exploration lab. A broad search like this usually reflects growth or retirement replacement rather than one narrow gap.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Aerodynamics and fluid mechanics, aerospace system design, autonomous aerospace vehicles, sustainable propulsion, space exploration</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Oct 15, 2026 (high confidence) — &quot;In order to receive the best possible consideration, please submit your application by October 15, 2026, when the review of files will begin.&quot;</dd><dt>Full consideration</dt><dd>Oct 31, 2026 (high confidence) — &quot;To receive full consideration, applications must be submitted by October 31, 2026.&quot;</dd><dt>Final close</dt><dd>Nov 30, 2026 (high confidence) — &quot;Our search will remain open until November 30, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+<div class="runway-row" id="c42" data-row="c42">
+  <div class="cell-days">
+    <div class="days clay">6</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://applications.caltech.edu/jobs/ee" target="_blank" rel="noreferrer" title="Faculty Position in Electrical Engineering — posting ↗">
+      <span class="row-where" title="Caltech · Electrical Engineering — posting ↗"><span class="dept">EE</span><span class="name">Caltech · Electrical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Faculty Position in Electrical Engineering</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Information systems, including decision systems, systems for science, distributed systems …">Information systems, including decision systems, systems for science, distributed systems …</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date ink" title="Dec 6, 2026">Dec 6, 2026</div>
+    <div class="row-date-note" title="Application deadline">Application deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c42" data-more="c42" aria-controls="more-c42" aria-expanded="false" aria-label="Details for Faculty Position in Electrical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c42" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Caltech&#x27;s Division of Engineering and Applied Science is hiring open-rank tenure-track faculty in Electrical Engineering, with preference for assistant professor, across the broad area of information systems: decision systems, systems for science, distributed systems, sensing, signal processing, data science, energy systems, control, robotics, AI and human-in-the-loop systems. Unusually, it explicitly expects collaboration with JPL and named Caltech centers.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Caltech EE is small, foundational and deliberately interdisciplinary, with strong control, learning-for-control and autonomy activity tied to CAST (directed by Aaron Ames) and to Soon-Jo Chung&#x27;s aerospace robotics group, plus the S2I sensing center and the Chen neuroscience institute. The posting most likely reflects a broad, candidate-driven search for one or two exceptional people rather than a narrow slot, with JPL proximity a real draw.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Information systems, including decision systems, systems for science, distributed systems …</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Review begins</dt><dd>Nov 8, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Application deadline</dt><dd>Dec 6, 2026 (high confidence) — &quot;Applications Due: December 6, 2026&quot;</dd><dt>Full consideration</dt><dd>Dec 6, 2026 (high confidence) — &quot;Reviewing of applications will begin on November 8, but full consideration will be given to all candidates who apply by December 6, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+<div class="runway-row is-passed is-high" id="c35" data-row="c35">
+  <div class="cell-days">
+    <div class="days dim">−29</div>
+    
+<span class="fit warm stale" title="Keyword match 68/100 — brief outdated">68</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://facultypositions.stanford.edu/jobs/open-rank-faculty-position-in-smart-manufacturing-stanford-university-california-united-states" target="_blank" rel="noreferrer" title="Open Rank Faculty Position in Smart Manufacturing — posting ↗">
+      <span class="row-where" title="Stanford · Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Stanford · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Smart Manufacturing</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Smart manufacturing (department chosen during the search); robotics and automation named">Smart manufacturing (department chosen during the search); robotics and automation named</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Nov 1, 2026">Nov 1, 2026</div>
+    <div class="row-date-note" title="Review begins, passed 29 days ago">Passed · review begins</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on score-high">will submit</span>
+    <a class="act more-toggle" href="#c35" data-more="c35" aria-controls="more-c35" aria-expanded="false" aria-label="Details for Open Rank Faculty Position in Smart Manufacturing" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c35" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 68</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Stanford&#x27;s School of Engineering is running an all-ranks search in Smart Manufacturing, with the home department chosen during the search; robotics and automation are named among relevant areas. Applications opened Oct 2, 2026, with review beginning Nov 1, 2026. The unusual part is that it is a school-level search with no fixed department, so the case must be legible to several departments at once.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>In Mechanical Engineering the nearest home is the Design Group and Center for Design Research, with manufacturing, dexterous manipulation and robotics work under Cutkosky, Okamura, Follmer, Kennedy and Larson, plus the Product Realization Lab for fabrication. A school-level smart manufacturing search most likely reflects an intent to rebuild manufacturing after retirements and bridge it to AI, robotics and materials across ME, MS&amp;E and Materials Science.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Smart manufacturing (department chosen during the search); robotics and automation named</dd><dt>Rank</dt><dd>Assistant Professor, tenure-track</dd><dt>Review begins</dt><dd>Nov 1, 2026 (high confidence) — &quot;Review of applications will begin on November 1, 2026.&quot;</dd><dt>Status</dt><dd>Open, checked Nov 30</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+    
+<div class="runway-row is-passed" id="c3" data-row="c3">
+  <div class="cell-days">
+    <div class="days dim">−46</div>
+    
+<span class="fit warm stale" title="Keyword match 62/100 — brief outdated">62</span>
+
+  </div>
+
+  <div class="cell-pos">
+    <a class="row-link" href="https://www.me.gatech.edu/woodruff-school-employment" target="_blank" rel="noreferrer" title="Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering — posting ↗">
+      <span class="row-where" title="Georgia Tech · Woodruff School of Mechanical Engineering — posting ↗"><span class="dept">ME</span><span class="name">Georgia Tech · Mechanical Engineering</span><span class="arrow">↗</span></span>
+      <span class="row-title">Multiple Open Rank Tenured/Tenure-Track Faculty Positions</span>
+    </a>
+  </div>
+
+  <div class="cell-field">
+    <div class="row-field" title="Advanced Manufacturing, Energy, and/or Healthcare">Advanced Manufacturing, Energy, and/or Healthcare</div>
+  </div>
+
+  <div class="cell-date">
+    <div class="row-date state-draft" title="Oct 15, 2026">Oct 15, 2026</div>
+    <div class="row-date-note" title="Priority deadline, passed 46 days ago">Passed · priority deadline</div>
+    
+  </div>
+
+  <div class="cell-acts">
+    <span class="act on">interested</span>
+    <a class="act more-toggle" href="#c3" data-more="c3" aria-controls="more-c3" aria-expanded="false" aria-label="Details for Multiple Open Rank Tenured/Tenure-Track Faculty Positions in Mechanical Engineering" title="Details"></a>
+  </div>
+
+  <div class="row-more" id="more-c3" hidden>
+    <div class="panel-block brief">
+      
+        <div class="label">Brief · keyword match 62</div>
+        <div class="brief-section"><div class="eyebrow">The position</div><p>Open-rank tenured/tenure-track search in Georgia Tech&#x27;s Woodruff School of Mechanical Engineering, with emphasis on advanced manufacturing, energy and/or healthcare. Multiple hires (GT job 303495). Robotics is not named as a target area, though the School&#x27;s health and manufacturing pages feature it. Deadline on file (Oct 15, 2026) comes from an Inside Higher Ed copy, not the GT page.</p></div>
+        <div class="brief-section"><div class="eyebrow">The school</div><p>Woodruff has roughly 100 tenure-track faculty across 13 research area groups, including Manufacturing, Bioengineering, Heat Transfer/Combustion/Energy Systems, Automation/Mechatronics and Acoustics &amp; Dynamics. Infrastructure includes the Advanced Manufacturing Pilot Facility, Petit Institute, Strategic Energy Institute and the Institute for Robotics and Intelligent Machines. The ad reads as a broad cluster hire aligned to Georgia Tech&#x27;s three strategic thrusts.</p></div>
+        
+      
+    </div>
+    <div>
+      <div class="panel-block">
+        <div class="label">Considerations</div>
+        <dl class="facts">
+          <dt>Research area</dt><dd>Advanced Manufacturing, Energy, and/or Healthcare</dd><dt>Rank</dt><dd>Open rank, tenure-track</dd><dt>Priority deadline</dt><dd>Oct 15, 2026 (low confidence) — &quot;Priority will be given to applications received by October 15, 2026. (Inside Higher Ed copy of the ad, job 3549436. The GT page itself gives no dates.)&quot;</dd><dt>Status</dt><dd>Open, never checked</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+</section>
+
+
+<footer>Mirrored from the local Faculty monitor. Nothing here can be edited; changes made on the monitoring machine appear on the next publish.</footer>
+
+<script>
+// A row's details open underneath it, as on the dashboard: a click anywhere on
+// the row but its posting link, or on the chevron.
+document.addEventListener("click", function (event) {
+  var row = event.target.closest(".runway-row");
+  if (!row || event.target.closest(".row-link") || event.target.closest(".row-more")) return;
+  event.preventDefault();
+  var more = document.getElementById("more-" + row.dataset.row);
+  var open = more.hidden;
+  more.hidden = !open;
+  row.classList.toggle("is-open", open);
+  var toggle = row.querySelector(".more-toggle");
+  if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+</script>
+
+
+
+
+</div>
+</body>
+</html>
